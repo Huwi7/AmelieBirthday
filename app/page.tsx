@@ -11,7 +11,7 @@ export const dynamic = 'force-dynamic'
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden w-full max-w-[100vw]">
       <Stars />
       <Hero />
       <Programm />

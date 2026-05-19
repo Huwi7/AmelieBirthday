@@ -3,14 +3,19 @@
 @tailwind utilities;
 
 /* Märchenhafter Hintergrund mit Verlauf und animierten Sternen */
-html, body {
-  overflow-x: hidden;
-  max-width: 100vw;
+html {
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
 }
 
 body {
   background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 100%);
   min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Animierte Sterne */
@@ -22,6 +27,7 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: -1;
+  overflow: hidden;
 }
 
 .star {
@@ -65,12 +71,12 @@ body {
 }
 
 @keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(-50px); }
+  from { opacity: 0; transform: translateX(-20px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes fadeInRight {
-  from { opacity: 0; transform: translateX(50px); }
+  from { opacity: 0; transform: translateX(20px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
