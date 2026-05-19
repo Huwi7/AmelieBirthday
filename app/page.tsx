@@ -11,21 +11,25 @@ export const dynamic = 'force-dynamic'
 
 export default function Home() {
   return (
-    <div className="min-h-screen overflow-x-hidden w-full max-w-[100vw]">
-      <Stars />
-      <Hero />
-      <Programm />
-      <Wetter />
-      <Anmeldung />
-      <Gaesteliste />
-      <PonySpiel />
-      <div className="text-center pb-8">
-        <Link
-          href="/admin"
-          className="text-white/20 hover:text-white/50 text-sm font-nunito transition-colors"
-        >
-          Admin
-        </Link>
+    <div className="fixed inset-0 overflow-hidden">
+      <div className="h-full overflow-y-auto overflow-x-hidden" style={{ WebkitOverflowScrolling: 'touch' }}>
+        <div className="min-h-screen">
+          <Stars />
+          <Hero />
+          <Programm />
+          <Wetter />
+          <Anmeldung />
+          <Gaesteliste />
+          <PonySpiel />
+          <div className="text-center pb-8">
+            <Link
+              href="/admin"
+              className="text-white/20 hover:text-white/50 text-sm font-nunito transition-colors"
+            >
+              Admin
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   )
