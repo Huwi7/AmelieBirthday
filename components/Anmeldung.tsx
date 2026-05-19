@@ -170,12 +170,6 @@ export default function Anmeldung() {
             )}
           </button>
         </form>
-
-        <div className="hoofprint-divider mt-12">
-          {Array.from({ length: 5 }).map((_, i) => (
-            <span key={i}>🧲</span>
-          ))}
-        </div>
       </div>
     </section>
   )

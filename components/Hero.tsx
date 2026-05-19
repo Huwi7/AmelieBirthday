@@ -73,7 +73,6 @@ export default function Hero() {
             'Die Party hat bereits stattgefunden!'
           ) : (
             <>
-              <span className="animate-horseshoe-spin">🧲</span>{' '}
               Noch bis zum grossen Abenteuer:
             </>
           )}
@@ -93,11 +92,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hoofprint-divider mt-12">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <span key={i} style={{ animationDelay: `${i * 0.2}s` }}>🧲</span>
-        ))}
-      </div>
     </section>
   )
 }

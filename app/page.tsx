@@ -44,11 +44,6 @@ export default function Home() {
       </section>
 
       <footer className="text-center pb-8 pt-4">
-        <div className="hoofprint-divider mb-6">
-          {Array.from({ length: 7 }).map((_, i) => (
-            <span key={i}>🧲</span>
-          ))}
-        </div>
         <p className="text-white/30 font-nunito text-xs mb-3">
           Mit Liebe gemacht für Amelies magischen Tag
         </p>
