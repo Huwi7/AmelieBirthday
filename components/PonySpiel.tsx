@@ -456,7 +456,7 @@ export default function PonySpiel() {
   }, [score, gameOver])
 
   return (
-    <section className="py-16 px-4">
+    <section className="py-16 px-4 overflow-hidden">
       <div className="max-w-4xl mx-auto text-center">
         <h2
           className="text-4xl md:text-5xl font-pacifico text-white mb-8 drop-shadow-lg animate-fade-in-up"
@@ -477,12 +477,13 @@ export default function PonySpiel() {
             </div>
           </div>
 
-          <div ref={containerRef} className="w-full">
+          <div ref={containerRef} className="w-full overflow-hidden">
             <canvas
               ref={canvasRef}
               width={800}
               height={400}
-              className="border-2 border-white/30 rounded-lg mx-auto block cursor-pointer w-full h-auto"
+              className="border-2 border-white/30 rounded-lg block cursor-pointer"
+              style={{ width: '100%', height: 'auto', maxWidth: '100%' }}
             />
           </div>
 
