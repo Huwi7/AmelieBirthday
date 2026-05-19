@@ -43,7 +43,7 @@ export default function Hero() {
       <div className="rainbow-header h-1.5 mb-10 rounded-full mx-auto max-w-xs"></div>
 
       <div className="animate-bounce-gentle mb-6">
-        <span className="text-7xl md:text-8xl block">🦄</span>
+        <span className="text-7xl md:text-8xl block">🐴</span>
       </div>
 
       <h1 className="text-5xl md:text-7xl font-pacifico text-white mb-3 magic-glow animate-fade-in-down">
@@ -51,17 +51,17 @@ export default function Hero() {
       </h1>
 
       <p
-        className="text-xl md:text-3xl font-nunito text-white/90 mb-2 animate-fade-in-up delay-300"
-        style={{ opacity: 0 }}
-      >
-        Sattel auf und komm zur magischen Feier!
-      </p>
-
-      <p
-        className="text-lg md:text-xl font-pacifico text-gold/80 mb-10 animate-fade-in delay-500"
+        className="text-3xl md:text-5xl font-pacifico text-gold mb-2 magic-glow animate-fade-in-up delay-300"
         style={{ opacity: 0 }}
       >
         Amelie wird 9 Jahre alt
+      </p>
+
+      <p
+        className="text-lg md:text-xl font-nunito text-white/80 mb-10 animate-fade-in delay-500"
+        style={{ opacity: 0 }}
+      >
+        Sattel auf und komm zur magischen Feier!
       </p>
 
       <div

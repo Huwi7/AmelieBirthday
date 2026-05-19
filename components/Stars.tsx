@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-const emojis = ['🐴', '🦄', '🌸', '✨', '⭐', '🧲', '💜', '🌙', '🦋', '💫']
+const emojis = ['🐴', '🐎', '🌸', '✨', '⭐', '🏇', '💜', '🌙', '🦋', '💫']
 
 export default function Stars() {
   const [items, setItems] = useState<Array<{

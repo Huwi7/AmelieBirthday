@@ -8,7 +8,7 @@ interface Guest {
   fahrdienst: boolean
 }
 
-const ponyNames = ['🐴', '🦄', '🎠', '🐎', '🦓']
+const ponyNames = ['🐴', '🐎', '🎠', '🏇', '🐾']
 
 export default function Gaesteliste() {
   const [guests, setGuests] = useState<Guest[]>([])

@@ -50,7 +50,7 @@ export default function Anmeldung() {
           <div className="fairy-card p-8 animate-fade-in-scale">
             {attending ? (
               <>
-                <div className="text-6xl mb-4 animate-bounce-gentle">🦄</div>
+                <div className="text-6xl mb-4 animate-bounce-gentle">🐴</div>
                 <h3 className="text-2xl font-pacifico text-white mb-3">
                   Yeehaw! {name} reitet mit!
                 </h3>
@@ -166,7 +166,7 @@ export default function Anmeldung() {
             {loading ? (
               <span className="animate-bounce-gentle inline-block">🐴 Wird gesendet...</span>
             ) : (
-              'Anmelden 🦄'
+              'Anmelden 🐴'
             )}
           </button>
         </form>
