@@ -38,8 +38,7 @@ export default function Home() {
 
           <Link
             href="/spiel"
-            className="inline-block bg-gold text-white px-8 py-4 rounded-full font-nunito text-xl hover:bg-yellow-400 transition-colors shadow-lg animate-fade-in-up delay-400"
-            style={{ opacity: 0 }}
+            className="inline-block bg-purple-600 text-white px-8 py-4 rounded-full font-nunito text-xl hover:bg-purple-500 transition-colors shadow-lg"
           >
             🎮 Pony-Spiel starten!
           </Link>
