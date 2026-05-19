@@ -2,16 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body {
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  overflow: hidden;
-  height: 100%;
-}
-
 body {
   background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 100%);
+  min-height: 100vh;
 }
 
 /* Animierte Sterne */
