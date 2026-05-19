@@ -18,12 +18,7 @@ export default function Hero() {
 
     if (difference <= 0) {
       setExpired(true)
-      return {
-        days: 0,
-        hours: 0,
-        minutes: 0,
-        seconds: 0,
-      }
+      return { days: 0, hours: 0, minutes: 0, seconds: 0 }
     }
 
     setExpired(false)
@@ -37,57 +32,71 @@ export default function Hero() {
 
   useEffect(() => {
     setTimeLeft(calculateTimeLeft())
-
     const timer = setInterval(() => {
       setTimeLeft(calculateTimeLeft())
     }, 1000)
-
     return () => clearInterval(timer)
   }, [])
 
   return (
-    <section className="relative py-20 px-4 text-center overflow-hidden">
-      <div className="rainbow-header h-2 mb-8 rounded-full mx-auto max-w-md"></div>
+    <section className="relative py-16 md:py-24 px-4 text-center overflow-hidden">
+      <div className="rainbow-header h-1.5 mb-10 rounded-full mx-auto max-w-xs"></div>
 
-      <h1
-        className="text-6xl md:text-8xl font-pacifico text-white mb-4 drop-shadow-lg animate-fade-in-down"
-      >
+      <div className="animate-bounce-gentle mb-6">
+        <span className="text-7xl md:text-8xl block">🦄</span>
+      </div>
+
+      <h1 className="text-5xl md:text-7xl font-pacifico text-white mb-3 magic-glow animate-fade-in-down">
         Amelies Pony-Party!
       </h1>
 
       <p
-        className="text-2xl md:text-4xl font-nunito text-white mb-8 drop-shadow-lg animate-fade-in-up delay-500"
+        className="text-xl md:text-3xl font-nunito text-white/90 mb-2 animate-fade-in-up delay-300"
         style={{ opacity: 0 }}
       >
-        Amelie wird 9 — komm feiern!
+        Sattel auf und komm zur magischen Feier!
       </p>
 
-      {/* Countdown */}
-      <div
-        className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 max-w-md mx-auto animate-fade-in delay-1500"
+      <p
+        className="text-lg md:text-xl font-pacifico text-gold/80 mb-10 animate-fade-in delay-500"
         style={{ opacity: 0 }}
       >
-        <h3 className="text-xl font-nunito text-white mb-4">
-          {expired ? 'Die Party ist bereits vorbei!' : 'Noch bis zur Party:'}
+        Amelie wird 9 Jahre alt
+      </p>
+
+      <div
+        className="fairy-card p-6 md:p-8 max-w-sm mx-auto animate-fade-in-scale delay-1000 animate-pulse-glow"
+        style={{ opacity: 0 }}
+      >
+        <h3 className="text-lg font-nunito text-white/80 mb-4">
+          {expired ? (
+            'Die Party hat bereits stattgefunden!'
+          ) : (
+            <>
+              <span className="animate-horseshoe-spin">🧲</span>{' '}
+              Noch bis zum grossen Abenteuer:
+            </>
+          )}
         </h3>
-        <div className="grid grid-cols-4 gap-4 text-center">
-          <div>
-            <div className="text-3xl font-bold text-white">{timeLeft.days}</div>
-            <div className="text-sm text-white/80">Tage</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold text-white">{timeLeft.hours}</div>
-            <div className="text-sm text-white/80">Std</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold text-white">{timeLeft.minutes}</div>
-            <div className="text-sm text-white/80">Min</div>
-          </div>
-          <div>
-            <div className="text-3xl font-bold text-white">{timeLeft.seconds}</div>
-            <div className="text-sm text-white/80">Sek</div>
-          </div>
+        <div className="grid grid-cols-4 gap-3 text-center">
+          {[
+            { value: timeLeft.days, label: 'Tage' },
+            { value: timeLeft.hours, label: 'Std' },
+            { value: timeLeft.minutes, label: 'Min' },
+            { value: timeLeft.seconds, label: 'Sek' },
+          ].map((item) => (
+            <div key={item.label} className="bg-white/10 rounded-xl p-2">
+              <div className="text-2xl md:text-3xl font-bold text-gold">{item.value}</div>
+              <div className="text-xs text-white/70 font-nunito">{item.label}</div>
+            </div>
+          ))}
         </div>
+      </div>
+
+      <div className="hoofprint-divider mt-12">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <span key={i} style={{ animationDelay: `${i * 0.2}s` }}>🐾</span>
+        ))}
       </div>
     </section>
   )

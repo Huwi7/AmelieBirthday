@@ -27,9 +27,7 @@ export default function Anmeldung() {
     try {
       const response = await fetch('/api/rsvp', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), attending, fahrdienst }),
       })
 
@@ -38,7 +36,7 @@ export default function Anmeldung() {
       } else {
         alert('Fehler beim Absenden. Versuche es nochmal!')
       }
-    } catch (error) {
+    } catch {
       alert('Fehler beim Absenden. Versuche es nochmal!')
     } finally {
       setLoading(false)
@@ -49,19 +47,22 @@ export default function Anmeldung() {
     return (
       <section className="py-16 px-4">
         <div className="max-w-md mx-auto text-center">
-          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-8 shadow-lg animate-fade-in-scale">
+          <div className="fairy-card p-8 animate-fade-in-scale">
             {attending ? (
               <>
-                <div className="text-6xl mb-4">🎉</div>
-                <h3 className="text-2xl font-pacifico text-white mb-4">
-                  Super! Wir freuen uns auf {name}! 🦄
+                <div className="text-6xl mb-4 animate-bounce-gentle">🦄</div>
+                <h3 className="text-2xl font-pacifico text-white mb-3">
+                  Yeehaw! {name} reitet mit!
                 </h3>
+                <p className="text-white/70 font-nunito text-sm">
+                  Wir freuen uns riesig auf dich!
+                </p>
               </>
             ) : (
               <>
                 <div className="text-6xl mb-4">😢</div>
-                <h3 className="text-2xl font-pacifico text-white mb-4">
-                  Oh schade, dass {name} nicht teilnehmen kann 😢
+                <h3 className="text-2xl font-pacifico text-white mb-3">
+                  Oh schade, dass {name} nicht dabei sein kann
                 </h3>
               </>
             )}
@@ -72,7 +73,7 @@ export default function Anmeldung() {
                 setAttending(null)
                 setFahrdienst(false)
               }}
-              className="bg-gold text-white px-6 py-2 rounded-full font-nunito hover:bg-yellow-400 transition-colors"
+              className="mt-4 bg-purple-600/80 text-white px-6 py-2 rounded-full font-nunito hover:bg-purple-500 transition-colors"
             >
               Neue Anmeldung
             </button>
@@ -85,55 +86,58 @@ export default function Anmeldung() {
   return (
     <section className="py-16 px-4">
       <div className="max-w-md mx-auto">
-        <h2 className="text-4xl md:text-5xl font-pacifico text-white text-center mb-12 drop-shadow-lg animate-fade-in-up">
-          Bisch dabei? Meld dich an! 🎈
+        <h2 className="text-4xl md:text-5xl font-pacifico text-white text-center mb-4 magic-glow animate-fade-in-up">
+          Reitest du mit?
         </h2>
+        <p className="text-center text-white/60 font-nunito mb-10 animate-fade-in delay-200" style={{ opacity: 0 }}>
+          Meld dich an und sicher dir deinen Sattelplatz!
+        </p>
 
         <form
           onSubmit={handleSubmit}
-          className="bg-white/20 backdrop-blur-sm rounded-2xl p-8 shadow-lg animate-fade-in-up delay-200"
+          className="fairy-card p-6 md:p-8 animate-fade-in-up delay-300"
           style={{ opacity: 0 }}
         >
           <div className="mb-6">
-            <label className="block text-white font-nunito mb-2">
+            <label className="block text-white/80 font-nunito text-sm mb-2">
               Name des Kindes *
             </label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg border-2 border-white/30 bg-white/10 text-white placeholder-white/50 focus:border-gold focus:outline-none"
+              className="w-full px-4 py-3 rounded-xl border border-white/20 bg-white/10 text-white placeholder-white/40 focus:border-gold/60 focus:outline-none focus:ring-1 focus:ring-gold/30 font-nunito transition-all"
               placeholder="z.B. Anna"
               required
             />
           </div>
 
           <div className="mb-6">
-            <label className="block text-white font-nunito mb-2">
+            <label className="block text-white/80 font-nunito text-sm mb-2">
               Kommt es?
             </label>
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <button
                 type="button"
                 onClick={() => setAttending(true)}
-                className={`flex-1 py-3 px-4 rounded-lg border-2 transition-colors ${
+                className={`flex-1 py-3 px-4 rounded-xl border transition-all font-nunito ${
                   attending === true
-                    ? 'border-green-400 bg-green-400/20 text-white'
-                    : 'border-white/30 bg-white/10 text-white/70 hover:bg-white/20'
+                    ? 'border-green-400/60 bg-green-400/20 text-white shadow-lg shadow-green-400/10'
+                    : 'border-white/20 bg-white/5 text-white/60 hover:bg-white/10'
                 }`}
               >
-                ✅ Ja, klar!
+                🐴 Ja, klar!
               </button>
               <button
                 type="button"
                 onClick={() => setAttending(false)}
-                className={`flex-1 py-3 px-4 rounded-lg border-2 transition-colors ${
+                className={`flex-1 py-3 px-4 rounded-xl border transition-all font-nunito ${
                   attending === false
-                    ? 'border-red-400 bg-red-400/20 text-white'
-                    : 'border-white/30 bg-white/10 text-white/70 hover:bg-white/20'
+                    ? 'border-red-400/60 bg-red-400/20 text-white shadow-lg shadow-red-400/10'
+                    : 'border-white/20 bg-white/5 text-white/60 hover:bg-white/10'
                 }`}
               >
-                ❌ Nein, leider nicht
+                😢 Leider nicht
               </button>
             </div>
           </div>
@@ -145,10 +149,10 @@ export default function Anmeldung() {
                   type="checkbox"
                   checked={fahrdienst}
                   onChange={(e) => setFahrdienst(e.target.checked)}
-                  className="w-5 h-5 rounded accent-gold"
+                  className="w-5 h-5 rounded accent-purple-500"
                 />
-                <span className="text-white font-nunito">
-                  🚗 Wir suchen noch einen zusätzlichen Fahrer/in — kannst du helfen?
+                <span className="text-white/80 font-nunito text-sm">
+                  🚗 Wir suchen noch einen Fahrer/in — kannst du helfen?
                 </span>
               </label>
             </div>
@@ -157,11 +161,21 @@ export default function Anmeldung() {
           <button
             type="submit"
             disabled={!name.trim() || attending === null || loading}
-            className="w-full bg-gold text-white py-3 px-6 rounded-full font-nunito text-lg hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-gradient-to-r from-purple-600 to-pink-500 text-white py-3 px-6 rounded-full font-nunito text-lg hover:from-purple-500 hover:to-pink-400 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-lg"
           >
-            {loading ? 'Wird abgesendet...' : 'Absenden 🎠'}
+            {loading ? (
+              <span className="animate-bounce-gentle inline-block">🐴 Wird gesendet...</span>
+            ) : (
+              'Anmelden 🦄'
+            )}
           </button>
         </form>
+
+        <div className="hoofprint-divider mt-12">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i}>🐾</span>
+          ))}
+        </div>
       </div>
     </section>
   )

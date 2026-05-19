@@ -8,6 +8,8 @@ interface Guest {
   fahrdienst: boolean
 }
 
+const ponyNames = ['🐴', '🦄', '🎠', '🐎', '🦓']
+
 export default function Gaesteliste() {
   const [guests, setGuests] = useState<Guest[]>([])
   const [loading, setLoading] = useState(true)
@@ -36,47 +38,56 @@ export default function Gaesteliste() {
 
   return (
     <section className="py-16 px-4">
-      <div className="max-w-2xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-pacifico text-white text-center mb-12 drop-shadow-lg animate-fade-in-up">
-          Wer kommt mit? 🦄
+      <div className="max-w-md mx-auto">
+        <h2 className="text-4xl md:text-5xl font-pacifico text-white text-center mb-4 magic-glow animate-fade-in-up">
+          Wer reitet mit?
         </h2>
+        <p className="text-center text-white/60 font-nunito mb-10 animate-fade-in delay-200" style={{ opacity: 0 }}>
+          Diese tapferen Reiter sind dabei!
+        </p>
 
-        <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-8 shadow-lg animate-fade-in-up delay-200" style={{ opacity: 0 }}>
+        <div className="fairy-card p-6 md:p-8 animate-fade-in-up delay-200" style={{ opacity: 0 }}>
           <div className="flex flex-wrap gap-3 justify-center">
             {attending.map((guest, i) => (
               <span
                 key={i}
-                className="bg-white/30 text-white font-nunito px-4 py-2 rounded-full text-lg"
+                className="bg-gradient-to-r from-purple-500/30 to-pink-500/30 text-white font-nunito px-4 py-2 rounded-full text-base border border-white/15"
               >
-                {guest.name}
+                {ponyNames[i % ponyNames.length]} {guest.name}
               </span>
             ))}
           </div>
-          <p className="text-center text-white/60 font-nunito mt-6 text-sm">
-            {attending.length} {attending.length === 1 ? 'Kind kommt' : 'Kinder kommen'} zur Party!
+          <p className="text-center text-white/50 font-nunito mt-6 text-sm">
+            {attending.length} {attending.length === 1 ? 'Reiter sattelt auf' : 'Reiter satteln auf'}!
           </p>
         </div>
 
         {drivers.length > 0 && (
-          <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6 shadow-lg mt-6 animate-fade-in-up delay-400" style={{ opacity: 0 }}>
-            <h3 className="text-xl font-pacifico text-white text-center mb-4">
-              🚗 Fahrdienst-Helden
+          <div className="fairy-card p-6 mt-6 animate-fade-in-up delay-400" style={{ opacity: 0 }}>
+            <h3 className="text-lg font-pacifico text-white text-center mb-3">
+              🚗 Unsere Kutscher
             </h3>
             <div className="flex flex-wrap gap-3 justify-center">
               {drivers.map((driver, i) => (
                 <span
                   key={i}
-                  className="bg-gold/30 text-white font-nunito px-4 py-2 rounded-full text-lg"
+                  className="bg-gold/20 text-white font-nunito px-4 py-2 rounded-full text-base border border-gold/30"
                 >
                   🚗 {driver.name}
                 </span>
               ))}
             </div>
-            <p className="text-center text-white/60 font-nunito mt-4 text-sm">
-              Vielen Dank für eure Hilfe! 💛
+            <p className="text-center text-white/50 font-nunito mt-4 text-sm">
+              Vielen Dank, ihr seid die Besten!
             </p>
           </div>
         )}
+
+        <div className="hoofprint-divider mt-12">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <span key={i}>🐾</span>
+          ))}
+        </div>
       </div>
     </section>
   )

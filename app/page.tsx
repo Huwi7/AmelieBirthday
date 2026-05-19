@@ -20,39 +20,45 @@ export default function Home() {
 
       <section className="py-16 px-4">
         <div className="max-w-md mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl font-pacifico text-white mb-8 drop-shadow-lg animate-fade-in-up">
-            Spiel mit Wolke dem Pony! 🐴
+          <h2 className="text-4xl md:text-5xl font-pacifico text-white mb-8 magic-glow animate-fade-in-up">
+            Pony-Spass
           </h2>
 
-          <div
-            className="bg-white/10 backdrop-blur-sm rounded-2xl p-6 shadow-lg mb-6 animate-fade-in-up delay-200"
-            style={{ opacity: 0 }}
-          >
-            <p className="text-white font-nunito text-lg">
-              🐴 <em>Was sagt das Pony, wenn es etwas Lustiges hört?</em>
+          <div className="fairy-card p-6 mb-6 animate-fade-in-up delay-200" style={{ opacity: 0 }}>
+            <div className="text-4xl mb-3 animate-bounce-gentle">🐴</div>
+            <p className="text-white/80 font-nunito text-lg">
+              <em>Was sagt das Pony, wenn es etwas Lustiges hört?</em>
             </p>
-            <p className="text-white font-pacifico text-2xl mt-3">
-              &bdquo;Das ist ja wieher-lisch!&ldquo; 😄
+            <p className="text-white font-pacifico text-2xl mt-3 magic-glow-pink">
+              &bdquo;Das ist ja wieher-lisch!&ldquo;
             </p>
           </div>
 
           <Link
             href="/spiel"
-            className="inline-block bg-purple-600 text-white px-8 py-4 rounded-full font-nunito text-xl hover:bg-purple-500 transition-colors shadow-lg"
+            className="inline-block bg-gradient-to-r from-purple-600 to-pink-500 text-white px-8 py-4 rounded-full font-nunito text-xl hover:from-purple-500 hover:to-pink-400 transition-all shadow-lg animate-pulse-glow"
           >
             🎮 Pony-Spiel starten!
           </Link>
         </div>
       </section>
 
-      <div className="text-center pb-8">
+      <footer className="text-center pb-8 pt-4">
+        <div className="hoofprint-divider mb-6">
+          {Array.from({ length: 7 }).map((_, i) => (
+            <span key={i}>🐾</span>
+          ))}
+        </div>
+        <p className="text-white/30 font-nunito text-xs mb-3">
+          Mit Liebe gemacht für Amelies magischen Tag
+        </p>
         <Link
           href="/admin"
-          className="text-white/20 hover:text-white/50 text-sm font-nunito transition-colors"
+          className="text-white/15 hover:text-white/40 text-xs font-nunito transition-colors"
         >
           Admin
         </Link>
-      </div>
+      </footer>
     </div>
   )
 }

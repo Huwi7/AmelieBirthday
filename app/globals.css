@@ -3,12 +3,12 @@
 @tailwind utilities;
 
 body {
-  background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 100%);
+  background: linear-gradient(160deg, #1a0533 0%, #2d1b69 25%, #6b3fa0 50%, #c471ed 75%, #FFB6C1 100%);
   min-height: 100vh;
 }
 
-/* Animierte Sterne */
-.stars {
+/* Schwebende Pony-Elemente */
+.floating-elements {
   position: fixed;
   top: 0;
   left: 0;
@@ -19,23 +19,89 @@ body {
   overflow: hidden;
 }
 
-.star {
+.floating-item {
   position: absolute;
-  background: #FFD700;
-  border-radius: 50%;
-  animation: twinkle 2s infinite ease-in-out;
+  animation: floatAround 20s infinite ease-in-out;
+  font-size: 1.5rem;
+  opacity: 0.15;
 }
 
-@keyframes twinkle {
-  0%, 100% { opacity: 0.3; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.2); }
+@keyframes floatAround {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.15; }
+  90% { opacity: 0.15; }
+  100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Glitzer-Effekt */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD700, transparent);
+  animation: sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+/* Hufabdruck-Trenner */
+.hoofprint-divider {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  opacity: 0.4;
+  font-size: 1rem;
+}
+
+/* Magischer Glow-Effekt */
+.magic-glow {
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3), 0 0 60px rgba(255, 215, 0, 0.1);
+}
+
+.magic-glow-pink {
+  text-shadow: 0 0 20px rgba(255, 182, 193, 0.6), 0 0 40px rgba(221, 160, 221, 0.4);
+}
+
+/* Karten mit Glitzer-Rand */
+.fairy-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+.fairy-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1), transparent, rgba(196, 113, 237, 0.1), transparent);
+  background-size: 400% 400%;
+  animation: shimmer 6s ease infinite;
+  border-radius: 1.5rem;
+  z-index: -1;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 /* Regenbogen-Header */
 .rainbow-header {
-  background: linear-gradient(90deg, #FF0000, #FF7F00, #FFFF00, #00FF00, #0000FF, #4B0082, #9400D3);
-  background-size: 400% 400%;
-  animation: rainbow 3s ease infinite;
+  background: linear-gradient(90deg, #FF69B4, #FFD700, #DDA0DD, #FF69B4);
+  background-size: 300% 300%;
+  animation: rainbow 4s ease infinite;
 }
 
 @keyframes rainbow {
@@ -44,18 +110,39 @@ body {
   100% { background-position: 0% 50%; }
 }
 
+/* Schwebendes Pony */
+@keyframes bounce-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 3s ease-in-out infinite;
+}
+
+/* Hufeisen-Spin */
+@keyframes horseshoe-spin {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+.animate-horseshoe-spin {
+  animation: horseshoe-spin 4s ease-in-out infinite;
+  display: inline-block;
+}
+
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(50px); }
+  from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fadeInDown {
-  from { opacity: 0; transform: translateY(-50px); }
+  from { opacity: 0; transform: translateY(-30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -72,6 +159,15 @@ body {
 @keyframes fadeInScale {
   from { opacity: 0; transform: scale(0.9); }
   to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(255, 215, 0, 0.6), 0 0 60px rgba(196, 113, 237, 0.3); }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
 }
 
 .animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
