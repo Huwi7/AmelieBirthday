@@ -10,11 +10,11 @@ export default function PonySpiel() {
   const [highScore, setHighScore] = useState(0)
 
   const gameStateRef = useRef({
-    pony: { x: 100, y: 200, vy: 0, width: 60, height: 40 },
+    pony: { x: 50, y: 150, vy: 0, width: 60, height: 40 },
     obstacles: [] as Array<{x: number, y: number, width: number, height: number, passed: boolean, type: number}>,
     clouds: [] as Array<{x: number, y: number, width: number, speed: number, opacity: number}>,
     stars: [] as Array<{x: number, y: number, size: number, twinkle: number, speed: number, baseY: number}>,
-    groundY: 300,
+    groundY: 150,
     gravity: 0.6,
     jumpStrength: -12,
     obstacleSpeed: 3,
@@ -25,7 +25,18 @@ export default function PonySpiel() {
 
   useEffect(() => {
     const canvas = canvasRef.current
-    if (!canvas) return
+    const container = containerRef.current
+    if (!canvas || !container) return
+
+    const resizeCanvas = () => {
+      const w = container.clientWidth
+      const h = Math.round(w / 2)
+      canvas.width = w
+      canvas.height = h
+      gameStateRef.current.groundY = h * 0.75
+    }
+    resizeCanvas()
+    window.addEventListener('resize', resizeCanvas)
 
     const ctx = canvas.getContext('2d')
     if (!ctx) return
@@ -232,8 +243,8 @@ export default function PonySpiel() {
         ctx.fill()
       })
 
-      const moonX = 700
-      const moonY = 60
+      const moonX = canvas.width * 0.875
+      const moonY = canvas.height * 0.15
       const moonGlow = ctx.createRadialGradient(moonX, moonY, 15, moonX, moonY, 60)
       moonGlow.addColorStop(0, 'rgba(255, 215, 0, 0.4)')
       moonGlow.addColorStop(0.5, 'rgba(255, 215, 0, 0.1)')
@@ -333,7 +344,7 @@ export default function PonySpiel() {
         star.y = star.baseY + Math.sin(gameStateRef.current.frame * 0.01 + star.twinkle) * 2
         if (star.x < -5) {
           star.x = canvas.width + 5
-          star.baseY = Math.random() * 180
+          star.baseY = Math.random() * groundY * 0.6
           star.y = star.baseY
         }
       })
@@ -378,15 +389,16 @@ export default function PonySpiel() {
     }
 
     const initCloudsAndStars = () => {
+      const skyH = canvas.height * 0.75
       const clouds = Array.from({ length: 6 }, (_, i) => ({
         x: Math.random() * canvas.width,
-        y: Math.random() * 100 + 20 + (i % 3) * 30,
+        y: Math.random() * skyH * 0.4 + 20 + (i % 3) * 30,
         width: Math.random() * 35 + 20,
         speed: Math.random() * 0.4 + 0.1 + (i % 3) * 0.15,
         opacity: Math.random() * 0.3 + 0.15,
       }))
       const stars = Array.from({ length: 40 }, () => {
-        const baseY = Math.random() * 180
+        const baseY = Math.random() * skyH * 0.6
         return {
           x: Math.random() * canvas.width,
           y: baseY,
@@ -401,12 +413,13 @@ export default function PonySpiel() {
 
     const startGame = () => {
       const { clouds, stars } = initCloudsAndStars()
+      const groundY = canvas.height * 0.75
       gameStateRef.current = {
-        pony: { x: 100, y: 200, vy: 0, width: 60, height: 40 },
+        pony: { x: canvas.width * 0.125, y: groundY - 40, vy: 0, width: 60, height: 40 },
         obstacles: [],
         clouds,
         stars,
-        groundY: 300,
+        groundY,
         gravity: 0.6,
         jumpStrength: -12,
         obstacleSpeed: 3,
@@ -452,6 +465,7 @@ export default function PonySpiel() {
     return () => {
       canvas.removeEventListener('click', handleJump)
       document.removeEventListener('keydown', handleKeydown)
+      window.removeEventListener('resize', resizeCanvas)
     }
   }, [score, gameOver])
 
@@ -480,10 +494,7 @@ export default function PonySpiel() {
           <div ref={containerRef} className="w-full overflow-hidden">
             <canvas
               ref={canvasRef}
-              width={800}
-              height={400}
-              className="border-2 border-white/30 rounded-lg block cursor-pointer"
-              style={{ width: '100%', height: 'auto', maxWidth: '100%' }}
+              className="border-2 border-white/30 rounded-lg block cursor-pointer w-full"
             />
           </div>
 
