@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 
 export default function PonySpiel() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const [score, setScore] = useState(0)
   const [gameOver, setGameOver] = useState(false)
   const [highScore, setHighScore] = useState(0)
@@ -476,12 +477,14 @@ export default function PonySpiel() {
             </div>
           </div>
 
-          <canvas
-            ref={canvasRef}
-            width={800}
-            height={400}
-            className="border-2 border-white/30 rounded-lg mx-auto block cursor-pointer"
-          />
+          <div ref={containerRef} className="w-full">
+            <canvas
+              ref={canvasRef}
+              width={800}
+              height={400}
+              className="border-2 border-white/30 rounded-lg mx-auto block cursor-pointer w-full h-auto"
+            />
+          </div>
 
           <div className="mt-4 text-white font-nunito text-sm">
             Klick oder Leertaste zum Springen!

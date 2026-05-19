@@ -3,10 +3,14 @@
 @tailwind utilities;
 
 /* Märchenhafter Hintergrund mit Verlauf und animierten Sternen */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 body {
   background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 100%);
   min-height: 100vh;
-  overflow-x: hidden;
 }
 
 /* Animierte Sterne */
