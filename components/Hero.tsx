@@ -95,7 +95,7 @@ export default function Hero() {
 
       <div className="hoofprint-divider mt-12">
         {Array.from({ length: 5 }).map((_, i) => (
-          <span key={i} style={{ animationDelay: `${i * 0.2}s` }}>🐾</span>
+          <span key={i} style={{ animationDelay: `${i * 0.2}s` }}>🧲</span>
         ))}
       </div>
     </section>
