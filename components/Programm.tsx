@@ -38,8 +38,8 @@ export default function Programm() {
         <h2 className="text-4xl md:text-5xl font-pacifico text-white text-center mb-4 magic-glow animate-fade-in-up">
           Unser Abenteuer-Plan
         </h2>
-        <p className="text-center text-white/60 font-nunito mb-10 animate-fade-in delay-200" style={{ opacity: 0 }}>
-          Freitag, 30. Mai 2026
+        <p className="text-center text-white text-lg md:text-xl font-nunito font-bold mb-10 animate-fade-in delay-200" style={{ opacity: 0 }}>
+          Samstag, 30. Mai 2026
         </p>
 
         <div className="relative">
