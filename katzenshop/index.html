@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schnurrwerk – T-Shirts mit Katzenmotiven</title>
+  <meta name="description" content="T-Shirts mit Katzenmotiven auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --tinte: #1b1924;      /* schwarze Katze */
+      --flieder: #b7b0f2;    /* Hero */
+      --flieder-hell: #e7e4fa;
+      --auge: #ffd64a;       /* Katzenaugen */
+      --rosa: #ff93a8;       /* Zehenbohnen */
+      --milch: #f7f6fb;      /* Seitenhintergrund */
+      --grau: #6a6778;
+      --linie: #dcd9ea;
+      --display: "Bagel Fat One", "Arial Rounded MT Bold", system-ui, sans-serif;
+      --text: "Figtree", system-ui, sans-serif;
+      --rand: clamp(1.25rem, 4vw, 3.5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--milch);
+      color: var(--tinte);
+      font-family: var(--text);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 4px; }
+    .nur-screenreader {
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+
+    /* Knöpfe */
+    .knopf {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 3rem; padding: 0 1.5rem;
+      border: 2px solid var(--tinte); border-radius: 999px;
+      background: var(--tinte); color: #fff;
+      font-weight: 600; text-decoration: none;
+      transition: background-color .15s, color .15s;
+    }
+    .knopf:hover { background: var(--auge); color: var(--tinte); }
+    .knopf-hell { background: transparent; color: var(--tinte); }
+
+    /* Hinweisleiste + Kopf */
+    .hinweis {
+      background: var(--tinte); color: #fff;
+      text-align: center; font-size: .9rem; padding: .5rem var(--rand);
+    }
+    .kopf {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; gap: 2rem;
+      padding: .75rem var(--rand);
+      background: var(--flieder);
+    }
+    .logo {
+      font-family: var(--display); font-size: 1.6rem; line-height: 1;
+      text-decoration: none; margin-right: auto;
+    }
+    .kopf nav { display: flex; gap: 1.75rem; }
+    .kopf nav a { text-decoration: none; font-weight: 500; }
+    .kopf nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+    .korb-knopf {
+      min-height: 2.75rem; padding: 0 1.1rem;
+      border: 2px solid var(--tinte); border-radius: 999px;
+      background: transparent; font-weight: 600;
+    }
+    .korb-knopf:hover { background: var(--tinte); color: #fff; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background: var(--flieder);
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+      align-items: end; gap: 2rem;
+      padding: clamp(2rem, 6vw, 5rem) var(--rand) 0;
+    }
+    .hero-text { padding-bottom: clamp(3rem, 8vw, 6.5rem); }
+    .hero h1 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(2.6rem, 6.6vw, 6rem);
+      line-height: .98; letter-spacing: -.01em;
+      text-wrap: balance;
+    }
+    .hero p { max-width: 34rem; margin: 1.5rem 0 2rem; font-size: 1.2rem; }
+    .katze { position: relative; align-self: end; justify-self: center; width: min(100%, 35rem); }
+    .katze svg { display: block; width: 100%; height: auto; }
+    .pfoten {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+      display: flex; justify-content: center; gap: 28%;
+      transform: translateY(55%);
+    }
+    .pfote {
+      width: 19%; aspect-ratio: 1 / 1.05; border-radius: 45% 45% 50% 50%;
+      background: var(--tinte);
+      background-image:
+        linear-gradient(#3a3747, #3a3747), linear-gradient(#3a3747, #3a3747);
+      background-size: 2px 32%; background-repeat: no-repeat;
+      background-position: 36% 92%, 64% 92%;
+    }
+    .lid { transform-box: fill-box; transform-origin: center; animation: blinzeln 7s infinite; }
+    @keyframes blinzeln { 0%, 95%, 100% { transform: scaleY(1); } 97.5% { transform: scaleY(.06); } }
+
+    /* Abschnitte */
+    .abschnitt { padding: clamp(4rem, 9vw, 7rem) var(--rand); }
+    .abschnitt h2 {
+      font-family: var(--display); font-weight: 400;
+      font-size: clamp(2rem, 4.2vw, 3.4rem); line-height: 1.02;
+      text-wrap: balance;
+    }
+
+    /* Fellfarben-Filter */
+    .filter-kopf { display: grid; gap: 1rem; max-width: 46rem; }
+    .fellwahl { display: flex; flex-wrap: wrap; gap: .6rem; margin: 2rem 0 .75rem; }
+    .fell {
+      display: inline-flex; align-items: center; gap: .6rem;
+      min-height: 2.75rem; padding: 0 1.1rem 0 .8rem;
+      border: 2px solid var(--tinte); border-radius: 999px;
+      background: #fff; font-weight: 600;
+    }
+    .fell::before {
+      content: ""; width: 1.25rem; height: 1.25rem; border-radius: 50%;
+      background: var(--fell); border: 2px solid var(--tinte);
+    }
+    .fell.ohne { padding-left: 1.1rem; }
+    .fell.ohne::before { content: none; }
+    .fell[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+    .fell[aria-pressed="true"]::before { border-color: #fff; }
+    .treffer { color: var(--grau); min-height: 1.6em; }
+
+    /* Produkte */
+    .regal {
+      list-style: none; padding: 0; margin: 2rem 0 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+      gap: 2.5rem 1.5rem;
+    }
+    .shirt-bild {
+      background: var(--flieder-hell); border-radius: 1.5rem;
+      padding: 1.25rem; aspect-ratio: 1;
+    }
+    .shirt-bild svg { display: block; width: 100%; height: 100%; transition: transform .25s; }
+    .shirt:hover .shirt-bild svg { transform: rotate(-3deg) scale(1.03); }
+    .shirt-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1rem; }
+    .shirt h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.1; }
+    .preis { font-weight: 700; white-space: nowrap; }
+    .tarnt { color: var(--grau); font-size: .95rem; }
+    .groessen { border: 0; padding: 0; margin: .9rem 0; display: flex; gap: .4rem; }
+    .groessen label { position: relative; }
+    .groessen input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .groessen span {
+      display: grid; place-items: center; min-width: 2.75rem; height: 2.5rem;
+      border: 2px solid var(--linie); border-radius: .75rem;
+      background: #fff; font-weight: 600; font-size: .95rem;
+    }
+    .groessen input:checked + span { border-color: var(--tinte); background: var(--tinte); color: #fff; }
+    .groessen input:focus-visible + span { outline: 3px solid var(--tinte); outline-offset: 3px; }
+    .shirt .knopf { width: 100%; }
+
+    /* Über uns */
+    .werkstatt { background: var(--tinte); color: #fff; }
+    .werkstatt-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+    .werkstatt p { margin-top: 1.5rem; max-width: 34rem; color: #d9d6e6; }
+    .fakten { margin: 0; display: grid; }
+    .fakten div { padding: 1.25rem 0; border-top: 1px solid #45425a; display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+    .fakten div:last-child { border-bottom: 1px solid #45425a; }
+    .fakten dt { color: var(--auge); font-weight: 600; }
+    .fakten dd { margin: 0; }
+
+    /* Newsletter */
+    .post { background: var(--rosa); }
+    .post-innen { max-width: 40rem; }
+    .post p { margin: 1rem 0 1.75rem; }
+    .post form { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .post input {
+      flex: 1 1 16rem; min-height: 3rem; padding: 0 1.25rem;
+      border: 2px solid var(--tinte); border-radius: 999px; background: #fff;
+    }
+    .post-meldung { margin-top: 1rem; font-weight: 600; min-height: 1.6em; }
+
+    /* Fuss */
+    .fuss {
+      display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center;
+      padding: 2rem var(--rand); font-size: .95rem;
+    }
+    .fuss .logo { font-size: 1.3rem; }
+    .fuss ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 0; padding: 0; }
+    .fuss small { font-size: inherit; color: var(--grau); }
+
+    /* Warenkorb */
+    .korb {
+      margin: 0 0 0 auto; padding: 0; border: 0;
+      width: min(26rem, 100%); height: 100dvh; max-height: none;
+      background: #fff; color: var(--tinte);
+    }
+    .korb::backdrop { background: rgb(27 25 36 / .55); }
+    .korb[open] { display: flex; flex-direction: column; animation: reinrutschen .25s ease-out; }
+    @keyframes reinrutschen { from { transform: translateX(100%); } }
+    .korb header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--linie); }
+    .korb h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; }
+    .korb-zu { border: 0; background: none; font-weight: 600; text-decoration: underline; padding: .5rem; }
+    .korb-liste { list-style: none; margin: 0; padding: 0 1.5rem; flex: 1; overflow-y: auto; }
+    .korb-liste li { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--linie); }
+    .korb-liste svg { width: 4.5rem; height: 4.5rem; background: var(--flieder-hell); border-radius: .75rem; padding: .35rem; }
+    .korb-liste strong { display: block; }
+    .korb-liste small { color: var(--grau); font-size: .9rem; }
+    .korb-weg { border: 0; background: none; text-decoration: underline; font-size: .9rem; padding: .25rem 0; }
+    .korb-leer { padding: 2rem 1.5rem; color: var(--grau); }
+    .korb footer { padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--linie); }
+    .korb-summe { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
+    .korb footer .knopf { width: 100%; }
+    .korb footer .knopf:disabled { opacity: .4; cursor: not-allowed; }
+    .korb-hinweis { margin-top: .75rem; font-size: .9rem; color: var(--grau); min-height: 1.4em; }
+
+    .meldung {
+      position: fixed; left: 50%; bottom: 1.5rem; z-index: 30;
+      transform: translate(-50%, 200%);
+      background: var(--tinte); color: #fff;
+      padding: .8rem 1.4rem; border-radius: 999px; font-weight: 600;
+      max-width: calc(100% - 2rem); visibility: hidden;
+      transition: transform .25s, visibility 0s .25s;
+    }
+    .meldung.sichtbar { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
+
+    @media (max-width: 52rem) {
+      .kopf nav { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-text { padding-bottom: 1rem; }
+      .katze { width: min(78%, 22rem); }
+      .werkstatt-raster { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 26rem) {
+      .fakten div { grid-template-columns: 1fr; gap: .25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="hinweis">Gratis Versand ab CHF 80 in der ganzen Schweiz</p>
+
+  <header class="kopf">
+    <a class="logo" href="#">Schnurrwerk</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#shirts">Shirts</a>
+      <a href="#werkstatt">Werkstatt</a>
+      <a href="#post">Newsletter</a>
+    </nav>
+    <button class="korb-knopf" type="button" id="korb-oeffnen">Warenkorb (<span id="korb-zahl">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Shirts für Menschen, die sowieso voller Katzenhaare sind.</h1>
+        <p>Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.</p>
+        <a class="knopf" href="#shirts">Shirts ansehen</a>
+      </div>
+
+      <div class="katze" aria-hidden="true">
+        <svg viewBox="0 0 400 300" id="katze">
+          <path d="M52 190 L62 24 Q64 8 78 18 L190 104 Z" fill="#1b1924"/>
+          <path d="M348 190 L338 24 Q336 8 322 18 L210 104 Z" fill="#1b1924"/>
+          <path d="M84 120 L88 56 L140 100 Z" fill="#ff93a8"/>
+          <path d="M316 120 L312 56 L260 100 Z" fill="#ff93a8"/>
+          <ellipse cx="200" cy="236" rx="176" ry="152" fill="#1b1924"/>
+          <g class="lid">
+            <ellipse class="auge" cx="126" cy="204" rx="40" ry="35" fill="#ffd64a"/>
+            <ellipse class="pupille" cx="126" cy="204" rx="9" ry="27" fill="#1b1924"/>
+            <ellipse class="auge" cx="274" cy="204" rx="40" ry="35" fill="#ffd64a"/>
+            <ellipse class="pupille" cx="274" cy="204" rx="9" ry="27" fill="#1b1924"/>
+          </g>
+          <path d="M186 254 Q200 248 214 254 Q212 268 200 272 Q188 268 186 254 Z" fill="#ff93a8"/>
+          <path d="M200 272 V284 M200 284 Q186 298 170 290 M200 284 Q214 298 230 290" fill="none" stroke="#4a465c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150 262 L60 250 M150 274 L62 284 M250 262 L340 250 M250 274 L338 284" stroke="#4a465c" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+        <div class="pfoten"><span class="pfote"></span><span class="pfote"></span></div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="shirts">
+      <div class="filter-kopf">
+        <h2>Welche Fellfarbe hat deine Katze?</h2>
+        <p>Wir zeigen dir die Shirts, auf denen man ihre Haare kaum sieht.</p>
+      </div>
+      <div class="fellwahl" role="group" aria-label="Fellfarbe">
+        <button class="fell ohne" type="button" data-fell="" aria-pressed="true">Alle Shirts</button>
+        <button class="fell" type="button" data-fell="schwarz" style="--fell:#1b1924" aria-pressed="false">Schwarz</button>
+        <button class="fell" type="button" data-fell="weiss" style="--fell:#ffffff" aria-pressed="false">Weiss</button>
+        <button class="fell" type="button" data-fell="rot" style="--fell:#e8873a" aria-pressed="false">Rot getigert</button>
+        <button class="fell" type="button" data-fell="grau" style="--fell:#9a9ba8" aria-pressed="false">Grau</button>
+      </div>
+      <p class="treffer" id="treffer" aria-live="polite"></p>
+      <ul class="regal" id="regal"></ul>
+    </section>
+
+    <section class="abschnitt werkstatt" id="werkstatt">
+      <div class="werkstatt-raster">
+        <div>
+          <h2>Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.</h2>
+          <p>Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
+        </div>
+        <dl class="fakten">
+          <div><dt>Stoff</dt><dd>100 % Bio-Baumwolle, 180 g/m², vorgewaschen</dd></div>
+          <div><dt>Druck</dt><dd>Siebdruck von Hand mit wasserbasierten Farben</dd></div>
+          <div><dt>Versand</dt><dd>In 3 bis 5 Werktagen bei dir, im Kartonumschlag</dd></div>
+          <div><dt>Rückgabe</dt><dd>30 Tage, auch wenn schon Katzenhaare dran sind</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="abschnitt post" id="post">
+      <div class="post-innen">
+        <h2>Neue Motive zuerst sehen</h2>
+        <p>Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.</p>
+        <form id="post-form">
+          <label class="nur-screenreader" for="mail">E-Mail-Adresse</label>
+          <input id="mail" type="email" required placeholder="deine@adresse.ch" autocomplete="email">
+          <button class="knopf" type="submit">Newsletter abonnieren</button>
+        </form>
+        <p class="post-meldung" id="post-meldung" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <a class="logo" href="#">Schnurrwerk</a>
+    <ul>
+      <li><a href="#">Versand</a></li>
+      <li><a href="#">Rückgabe</a></li>
+      <li><a href="#">Grössentabelle</a></li>
+      <li><a href="#">Kontakt</a></li>
+      <li><a href="#">Impressum</a></li>
+    </ul>
+    <small>© 2026 Schnurrwerk</small>
+  </footer>
+
+  <dialog class="korb" id="korb" aria-labelledby="korb-titel">
+    <header>
+      <h2 id="korb-titel">Warenkorb</h2>
+      <button class="korb-zu" type="button" id="korb-schliessen">Schliessen</button>
+    </header>
+    <ul class="korb-liste" id="korb-liste"></ul>
+    <footer>
+      <div class="korb-summe"><span>Summe</span><span id="korb-summe">CHF 0.00</span></div>
+      <button class="knopf" type="button" id="kasse">Zur Kasse</button>
+      <p class="korb-hinweis" id="korb-hinweis" aria-live="polite"></p>
+    </footer>
+  </dialog>
+
+  <div class="meldung" id="meldung" role="status"></div>
+
+  <script>
+    const T = '#1b1924', GELB = '#ffd64a', ROSA = '#ff93a8';
+    const ohr = (x, y, f) => `<path d="M${x - 14} ${y + 2} L${x - 11} ${y - 22} L${x + 3} ${y - 8} Z M${x + 14} ${y + 2} L${x + 11} ${y - 22} L${x - 3} ${y - 8} Z" fill="${f}"/>`;
+    const augenpaar = (x, y, f) => [-11, 11].map(d =>
+      `<ellipse cx="${x + d}" cy="${y}" rx="9" ry="7" fill="${f}"/><ellipse cx="${x + d}" cy="${y}" rx="2.2" ry="6" fill="${T}"/>`).join('');
+
+    const SHIRTS = [
+      { id: 'brotlaib', name: 'Brotlaib', preis: 39, stoff: '#f4f1ea', tarnt: ['weiss'],
+        motiv: `<path d="M205 182 Q220 180 214 160" fill="none" stroke="#e8873a" stroke-width="10" stroke-linecap="round"/>
+          <path d="M92 186 Q92 134 150 134 Q208 134 208 186 Z" fill="#e8873a"/>
+          <path d="M152 137 v14 M168 139 v14 M184 144 v12" stroke="#b85f1f" stroke-width="5" stroke-linecap="round"/>
+          ${ohr(112, 124, '#e8873a')}<circle cx="112" cy="140" r="24" fill="#e8873a"/>
+          <path d="M100 140 q5 5 10 0 M115 140 q5 5 10 0" fill="none" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/>` },
+      { id: 'mitternacht', name: 'Mitternacht', preis: 42, stoff: '#262335', tarnt: ['schwarz'],
+        motiv: `<circle cx="150" cy="150" r="50" fill="${GELB}"/>
+          <path d="M168 190 Q198 196 190 166" fill="none" stroke="#0f0e14" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="150" cy="172" rx="22" ry="28" fill="#0f0e14"/>
+          ${ohr(150, 126, '#0f0e14')}<circle cx="150" cy="136" r="17" fill="#0f0e14"/>` },
+      { id: 'taschenkatze', name: 'Taschenkatze', preis: 39, stoff: '#b9bac6', tarnt: ['grau'],
+        motiv: `${ohr(192, 116, T)}<circle cx="192" cy="130" r="18" fill="${T}"/>
+          <circle cx="185" cy="124" r="3.2" fill="${GELB}"/><circle cx="199" cy="124" r="3.2" fill="${GELB}"/>
+          <path d="M168 132 h48 v38 q0 8 -8 8 h-32 q-8 0 -8 -8 Z" fill="#a3a4b2" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>` },
+      { id: 'langkatze', name: 'Langkatze', preis: 42, stoff: '#d9772f', tarnt: ['rot'],
+        motiv: `<path d="M212 150 Q234 142 226 118" fill="none" stroke="#f6ead7" stroke-width="9" stroke-linecap="round"/>
+          <path d="M102 158 v22 M116 158 v22 M188 158 v22 M202 158 v22" stroke="#f6ead7" stroke-width="9" stroke-linecap="round"/>
+          <rect x="84" y="140" width="132" height="28" rx="14" fill="#f6ead7"/>
+          ${ohr(92, 124, '#f6ead7')}<circle cx="92" cy="140" r="18" fill="#f6ead7"/>
+          <circle cx="86" cy="138" r="2.4" fill="${T}"/><circle cx="98" cy="138" r="2.4" fill="${T}"/>` },
+      { id: 'miau', name: 'Miau', preis: 39, stoff: '#b7b0f2', tarnt: ['grau'],
+        motiv: `<text x="146" y="166" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="52" fill="${T}">miau</text>
+          <path d="M206 160 Q236 162 228 128" fill="none" stroke="${T}" stroke-width="8" stroke-linecap="round"/>` },
+      { id: 'zehenbohnen', name: 'Zehenbohnen', preis: 39, stoff: '#17151f', tarnt: ['schwarz'],
+        motiv: `<g fill="${ROSA}"><path d="M150 148 Q184 150 182 176 Q180 194 150 190 Q120 194 118 176 Q116 150 150 148 Z"/>
+          <ellipse cx="110" cy="140" rx="11" ry="14" transform="rotate(-22 110 140)"/><ellipse cx="136" cy="120" rx="11" ry="15" transform="rotate(-6 136 120)"/>
+          <ellipse cx="164" cy="120" rx="11" ry="15" transform="rotate(6 164 120)"/><ellipse cx="190" cy="140" rx="11" ry="14" transform="rotate(22 190 140)"/></g>` },
+      { id: 'schubser', name: 'Schubser', preis: 45, stoff: '#e6d6b8', tarnt: ['weiss', 'rot'],
+        motiv: `${ohr(104, 122, T)}<circle cx="104" cy="138" r="20" fill="${T}"/>
+          <circle cx="97" cy="134" r="3.2" fill="${GELB}"/><circle cx="111" cy="134" r="3.2" fill="${GELB}"/>
+          <rect x="100" y="152" width="78" height="17" rx="8.5" fill="${T}"/>
+          <path d="M84 172 H190" stroke="${T}" stroke-width="4" stroke-linecap="round"/>
+          <rect x="186" y="146" width="20" height="24" rx="3" transform="rotate(28 196 158)" fill="#fff" stroke="${T}" stroke-width="3"/>
+          <path d="M214 140 l8 -6 M218 152 l10 -2" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/>` },
+      { id: 'nachtaugen', name: 'Nachtaugen', preis: 42, stoff: '#4c4b58', tarnt: ['schwarz', 'grau'],
+        motiv: `${augenpaar(122, 124, GELB)}${augenpaar(178, 150, '#8ee0a1')}${augenpaar(128, 180, GELB)}` },
+    ];
+
+    const FELL = { schwarz: 'schwarze', weiss: 'weisse', rot: 'rot getigerte', grau: 'graue' };
+    const chf = n => 'CHF ' + n.toFixed(2);
+    const shirtSvg = s => `<svg viewBox="0 0 300 300" role="img" aria-label="T-Shirt ${s.name}">
+      <path d="M104 36 Q150 70 196 36 L268 70 L290 132 L240 150 L234 124 L234 268 Q150 280 66 268 L66 124 L60 150 L10 132 L32 70 Z"
+        fill="${s.stoff}" stroke="${T}" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M104 36 Q150 70 196 36" fill="none" stroke="${T}" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
+      ${s.motiv}</svg>`;
+
+    // Regal
+    const regal = document.getElementById('regal');
+    regal.innerHTML = SHIRTS.map(s => `
+      <li class="shirt" data-tarnt="${s.tarnt.join(' ')}">
+        <div class="shirt-bild">${shirtSvg(s)}</div>
+        <div class="shirt-zeile"><h3>${s.name}</h3><span class="preis">${chf(s.preis)}</span></div>
+        <p class="tarnt">Tarnt ${s.tarnt.map(f => FELL[f]).join(' und ')} Haare</p>
+        <fieldset class="groessen"><legend class="nur-screenreader">Grösse für ${s.name}</legend>
+          ${['S', 'M', 'L', 'XL'].map(g => `<label><input type="radio" name="g-${s.id}" value="${g}"${g === 'M' ? ' checked' : ''}><span>${g}</span></label>`).join('')}
+        </fieldset>
+        <button class="knopf" type="button" data-id="${s.id}">In den Warenkorb</button>
+      </li>`).join('');
+
+    // Fellfarben-Filter
+    const treffer = document.getElementById('treffer');
+    document.querySelector('.fellwahl').addEventListener('click', e => {
+      const knopf = e.target.closest('.fell');
+      if (!knopf) return;
+      const fell = knopf.dataset.fell;
+      document.querySelectorAll('.fell').forEach(k => k.setAttribute('aria-pressed', k === knopf));
+      let n = 0;
+      regal.querySelectorAll('.shirt').forEach(li => {
+        const passt = !fell || li.dataset.tarnt.split(' ').includes(fell);
+        li.hidden = !passt;
+        if (passt) n++;
+      });
+      treffer.textContent = fell ? `${n} Shirts, auf denen man ${FELL[fell]} Haare kaum sieht.` : '';
+    });
+
+    // Warenkorb
+    const korb = document.getElementById('korb');
+    const posten = [];
+    const meldung = document.getElementById('meldung');
+    let meldungUhr;
+    function melde(text) {
+      meldung.textContent = text;
+      meldung.classList.add('sichtbar');
+      clearTimeout(meldungUhr);
+      meldungUhr = setTimeout(() => meldung.classList.remove('sichtbar'), 2600);
+    }
+    function zeichneKorb() {
+      document.getElementById('korb-zahl').textContent = posten.length;
+      document.getElementById('korb-summe').textContent = chf(posten.reduce((s, p) => s + p.shirt.preis, 0));
+      document.getElementById('kasse').disabled = !posten.length;
+      document.getElementById('korb-hinweis').textContent = '';
+      document.getElementById('korb-liste').innerHTML = posten.length
+        ? posten.map((p, i) => `<li>${shirtSvg(p.shirt)}
+            <div><strong>${p.shirt.name}</strong><small>Grösse ${p.groesse}</small><br>
+            <button class="korb-weg" type="button" data-i="${i}">Entfernen</button></div>
+            <span>${chf(p.shirt.preis)}</span></li>`).join('')
+        : '<li class="korb-leer" style="display:block;border:0">Dein Warenkorb ist leer. Such dir oben ein Shirt aus.</li>';
+    }
+    regal.addEventListener('click', e => {
+      const knopf = e.target.closest('button[data-id]');
+      if (!knopf) return;
+      const shirt = SHIRTS.find(s => s.id === knopf.dataset.id);
+      const groesse = regal.querySelector(`input[name="g-${shirt.id}"]:checked`).value;
+      posten.push({ shirt, groesse });
+      zeichneKorb();
+      melde(`Im Warenkorb: ${shirt.name}, Grösse ${groesse}`);
+    });
+    document.getElementById('korb-liste').addEventListener('click', e => {
+      const weg = e.target.closest('.korb-weg');
+      if (!weg) return;
+      posten.splice(+weg.dataset.i, 1);
+      zeichneKorb();
+    });
+    document.getElementById('korb-oeffnen').addEventListener('click', () => korb.showModal());
+    document.getElementById('korb-schliessen').addEventListener('click', () => korb.close());
+    korb.addEventListener('click', e => { if (e.target === korb) korb.close(); });
+    document.getElementById('kasse').addEventListener('click', () => {
+      document.getElementById('korb-hinweis').textContent = 'Die Kasse ist in dieser Vorschau noch nicht angeschlossen.';
+    });
+    zeichneKorb();
+
+    // Newsletter
+    document.getElementById('post-form').addEventListener('submit', e => {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('post-meldung').textContent = 'Newsletter abonniert. Die nächste Mail kommt mit dem nächsten Motiv.';
+    });
+
+    // Die Katze schaut dem Zeiger nach; je näher, desto grösser die Pupillen.
+    const katze = document.getElementById('katze');
+    const pupillen = [...katze.querySelectorAll('.pupille')];
+    const mitten = pupillen.map(p => [+p.getAttribute('cx'), +p.getAttribute('cy')]);
+    window.addEventListener('pointermove', e => {
+      const r = katze.getBoundingClientRect();
+      const mass = 400 / r.width;
+      pupillen.forEach((p, i) => {
+        const dx = (e.clientX - r.left) * mass - mitten[i][0];
+        const dy = (e.clientY - r.top) * mass - mitten[i][1];
+        const weit = Math.hypot(dx, dy) || 1;
+        const zug = Math.min(1, weit / 260);
+        p.setAttribute('cx', mitten[i][0] + (dx / weit) * 22 * zug);
+        p.setAttribute('cy', mitten[i][1] + (dy / weit) * 7 * zug);
+        p.setAttribute('rx', 9 + 15 * Math.max(0, 1 - weit / 520));
+      });
+    });
+  </script>
+</body>
+</html>
