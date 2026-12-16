@@ -25,7 +25,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 4.25rem; }
     body {
       margin: 0;
       background: var(--milch);
@@ -251,8 +251,10 @@
     .meldung.sichtbar { transform: translate(-50%, 0); visibility: visible; transition-delay: 0s; }
 
     @media (max-width: 52rem) {
-      .kopf nav { display: none; }
-      .kopf { gap: .5rem; }
+      html { scroll-padding-top: 6.5rem; }
+      .kopf { gap: .5rem; flex-wrap: wrap; row-gap: .35rem; }
+      .kopf nav { order: 3; width: 100%; gap: 1.5rem; font-size: .95rem; }
+      .kopf nav a { padding: .25rem 0; }
       .kopf .logo { font-size: 1.2rem; }
       .sprache button { padding: 0 .55rem; }
       .korb-knopf { padding: 0 .7rem; font-size: .95rem; }
