@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schnurrwerk – T-Shirts mit Katzenmotiven</title>
-  <meta name="claude:search" content="Homepage eines Onlineshops für T-Shirts mit Katzenmotiven namens Schnurrwerk. Man filtert acht Shirts nach der Fellfarbe der eigenen Katze, wählt eine Grösse und legt sie in einen Warenkorb. Zweisprachig Deutsch und Englisch mit Sprachumschalter. Fliederfarbener Hero mit einer schwarzen Katze, deren Augen dem Mauszeiger folgen.">
+  <title>Miau Studio – T-Shirts mit Katzenmotiven</title>
+  <meta name="claude:search" content="Homepage eines Onlineshops für T-Shirts mit Katzenmotiven namens Miau Studio. Man filtert acht Shirts nach der Fellfarbe der eigenen Katze, wählt eine Grösse und legt sie in einen Warenkorb. Zweisprachig Deutsch und Englisch mit Sprachumschalter. Fliederfarbener Hero mit einer schwarzen Katze, deren Augen dem Mauszeiger folgen.">
   <meta name="description" content="T-Shirts mit Katzenmotiven auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,19 +70,19 @@
     }
     .logo {
       font-family: var(--display); font-size: 1.6rem; line-height: 1;
-      text-decoration: none; margin-right: auto;
+      text-decoration: none; margin-right: auto; white-space: nowrap;
     }
     .kopf nav { display: flex; gap: 1.75rem; }
     .kopf nav a { text-decoration: none; font-weight: 500; }
     .kopf nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
-    .sprache { display: flex; border: 2px solid var(--tinte); border-radius: 999px; overflow: hidden; }
+    .sprache { display: flex; flex: none; border: 2px solid var(--tinte); border-radius: 999px; overflow: hidden; }
     .sprache button { min-height: 2.5rem; padding: 0 .75rem; border: 0; background: transparent; font-weight: 600; }
     .sprache button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
     .sprache button:focus-visible { outline-offset: -4px; outline-color: var(--auge); }
     .korb-knopf {
       min-height: 2.75rem; padding: 0 1.1rem;
       border: 2px solid var(--tinte); border-radius: 999px;
-      background: transparent; font-weight: 600;
+      background: transparent; font-weight: 600; white-space: nowrap;
     }
     .korb-knopf:hover { background: var(--tinte); color: #fff; }
 
@@ -242,13 +242,18 @@
 
     @media (max-width: 52rem) {
       .kopf nav { display: none; }
-      .kopf { gap: .6rem; }
-      .kopf .logo { font-size: 1.35rem; }
-      .korb-knopf { padding: 0 .8rem; }
+      .kopf { gap: .5rem; }
+      .kopf .logo { font-size: 1.2rem; }
+      .sprache button { padding: 0 .55rem; }
+      .korb-knopf { padding: 0 .7rem; font-size: .95rem; }
       .hero { grid-template-columns: 1fr; }
       .hero-text { padding-bottom: 1rem; }
       .katze { width: min(78%, 22rem); }
       .werkstatt-raster { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 23.5rem) {
+      .kopf { padding-inline: .9rem; }
+      .kopf .logo { font-size: 1.05rem; }
     }
     @media (max-width: 26rem) {
       .fakten div { grid-template-columns: 1fr; gap: .25rem; }
@@ -264,7 +269,7 @@
   <p class="hinweis" data-i18n="hinweis">Gratis Versand ab CHF 80 in der ganzen Schweiz</p>
 
   <header class="kopf">
-    <a class="logo" href="#">Schnurrwerk</a>
+    <a class="logo" href="#">Miau Studio</a>
     <nav aria-label="Hauptnavigation" data-i18n-aria="nav">
       <a href="#shirts" data-i18n="nav.shirts">Shirts</a>
       <a href="#werkstatt" data-i18n="nav.werkstatt">Werkstatt</a>
@@ -326,7 +331,7 @@
       <div class="werkstatt-raster">
         <div>
           <h2 data-i18n="werk.h2">Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.</h2>
-          <p data-i18n="werk.p">Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
+          <p data-i18n="werk.p">Miau Studio ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
         </div>
         <dl class="fakten">
           <div><dt data-i18n="f0.t">Stoff</dt><dd data-i18n="f0.d">100 % Bio-Baumwolle, 180 g/m², vorgewaschen</dd></div>
@@ -352,7 +357,7 @@
   </main>
 
   <footer class="fuss">
-    <a class="logo" href="#">Schnurrwerk</a>
+    <a class="logo" href="#">Miau Studio</a>
     <ul>
       <li><a href="#" data-i18n="fuss.versand">Versand</a></li>
       <li><a href="#" data-i18n="fuss.rueckgabe">Rückgabe</a></li>
@@ -360,7 +365,7 @@
       <li><a href="#" data-i18n="fuss.kontakt">Kontakt</a></li>
       <li><a href="#" data-i18n="fuss.impressum">Impressum</a></li>
     </ul>
-    <small>© 2026 Schnurrwerk</small>
+    <small>© 2026 Miau Studio</small>
   </footer>
 
   <dialog class="korb" id="korb" aria-labelledby="korb-titel">
@@ -387,7 +392,7 @@
     // Texte in beiden Sprachen
     const TEXTE = {
       de: {
-        titel: 'Schnurrwerk – T-Shirts mit Katzenmotiven',
+        titel: 'Miau Studio – T-Shirts mit Katzenmotiven',
         hinweis: 'Gratis Versand ab CHF 80 in der ganzen Schweiz',
         nav: 'Hauptnavigation', sprache: 'Sprache', fellfarbe: 'Fellfarbe',
         'nav.shirts': 'Shirts', 'nav.werkstatt': 'Werkstatt', 'nav.post': 'Newsletter',
@@ -408,7 +413,7 @@
         groesse: 'Grösse', groesseFuer: name => `Grösse für ${name}`, shirt: name => `T-Shirt ${name}`,
         gemeldet: (name, g) => `Im Warenkorb: ${name}, Grösse ${g}`,
         'werk.h2': 'Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.',
-        'werk.p': 'Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.',
+        'werk.p': 'Miau Studio ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.',
         'f0.t': 'Stoff', 'f0.d': '100 % Bio-Baumwolle, 180 g/m², vorgewaschen',
         'f1.t': 'Druck', 'f1.d': 'Siebdruck von Hand mit wasserbasierten Farben',
         'f2.t': 'Versand', 'f2.d': 'In 3 bis 5 Werktagen bei dir, im Kartonumschlag',
@@ -420,7 +425,7 @@
         'fuss.versand': 'Versand', 'fuss.rueckgabe': 'Rückgabe', 'fuss.groessen': 'Grössentabelle', 'fuss.kontakt': 'Kontakt', 'fuss.impressum': 'Impressum',
       },
       en: {
-        titel: 'Schnurrwerk – Cat T-shirts',
+        titel: 'Miau Studio – Cat T-shirts',
         hinweis: 'Free shipping in Switzerland on orders over CHF 80',
         nav: 'Main navigation', sprache: 'Language', fellfarbe: 'Fur colour',
         'nav.shirts': 'Shirts', 'nav.werkstatt': 'Workshop', 'nav.post': 'Newsletter',
@@ -441,7 +446,7 @@
         groesse: 'Size', groesseFuer: name => `Size for ${name}`, shirt: name => `${name} T-shirt`,
         gemeldet: (name, g) => `Added to cart: ${name}, size ${g}`,
         'werk.h2': 'Two people, one screen-printing press, three cats in the way.',
-        'werk.p': 'Schnurrwerk is a small workshop in Zurich. We draw every design ourselves, usually from whichever cat is lying on the drawing table. We only print once you order.',
+        'werk.p': 'Miau Studio is a small workshop in Zurich. We draw every design ourselves, usually from whichever cat is lying on the drawing table. We only print once you order.',
         'f0.t': 'Fabric', 'f0.d': '100% organic cotton, 180 g/m², pre-washed',
         'f1.t': 'Print', 'f1.d': 'Screen-printed by hand with water-based inks',
         'f2.t': 'Shipping', 'f2.d': 'With you in 3 to 5 working days, in a cardboard mailer',
