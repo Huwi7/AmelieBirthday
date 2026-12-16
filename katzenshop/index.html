@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Schnurrwerk – T-Shirts mit Katzenmotiven</title>
-  <meta name="claude:search" content="Homepage eines Onlineshops für T-Shirts mit Katzenmotiven namens Schnurrwerk. Man filtert acht Shirts nach der Fellfarbe der eigenen Katze, wählt eine Grösse und legt sie in einen Warenkorb. Fliederfarbener Hero mit einer schwarzen Katze, deren Augen dem Mauszeiger folgen. E-Commerce-Startseite, Shop-Landingpage, Demo.">
+  <meta name="claude:search" content="Homepage eines Onlineshops für T-Shirts mit Katzenmotiven namens Schnurrwerk. Man filtert acht Shirts nach der Fellfarbe der eigenen Katze, wählt eine Grösse und legt sie in einen Warenkorb. Zweisprachig Deutsch und Englisch mit Sprachumschalter. Fliederfarbener Hero mit einer schwarzen Katze, deren Augen dem Mauszeiger folgen.">
   <meta name="description" content="T-Shirts mit Katzenmotiven auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,6 +75,10 @@
     .kopf nav { display: flex; gap: 1.75rem; }
     .kopf nav a { text-decoration: none; font-weight: 500; }
     .kopf nav a:hover { text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
+    .sprache { display: flex; border: 2px solid var(--tinte); border-radius: 999px; overflow: hidden; }
+    .sprache button { min-height: 2.5rem; padding: 0 .75rem; border: 0; background: transparent; font-weight: 600; }
+    .sprache button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+    .sprache button:focus-visible { outline-offset: -4px; outline-color: var(--auge); }
     .korb-knopf {
       min-height: 2.75rem; padding: 0 1.1rem;
       border: 2px solid var(--tinte); border-radius: 999px;
@@ -238,6 +242,9 @@
 
     @media (max-width: 52rem) {
       .kopf nav { display: none; }
+      .kopf { gap: .6rem; }
+      .kopf .logo { font-size: 1.35rem; }
+      .korb-knopf { padding: 0 .8rem; }
       .hero { grid-template-columns: 1fr; }
       .hero-text { padding-bottom: 1rem; }
       .katze { width: min(78%, 22rem); }
@@ -254,24 +261,28 @@
 </head>
 <body>
 
-  <p class="hinweis">Gratis Versand ab CHF 80 in der ganzen Schweiz</p>
+  <p class="hinweis" data-i18n="hinweis">Gratis Versand ab CHF 80 in der ganzen Schweiz</p>
 
   <header class="kopf">
     <a class="logo" href="#">Schnurrwerk</a>
-    <nav aria-label="Hauptnavigation">
-      <a href="#shirts">Shirts</a>
-      <a href="#werkstatt">Werkstatt</a>
-      <a href="#post">Newsletter</a>
+    <nav aria-label="Hauptnavigation" data-i18n-aria="nav">
+      <a href="#shirts" data-i18n="nav.shirts">Shirts</a>
+      <a href="#werkstatt" data-i18n="nav.werkstatt">Werkstatt</a>
+      <a href="#post" data-i18n="nav.post">Newsletter</a>
     </nav>
-    <button class="korb-knopf" type="button" id="korb-oeffnen">Warenkorb (<span id="korb-zahl">0</span>)</button>
+    <div class="sprache" role="group" aria-label="Sprache" data-i18n-aria="sprache">
+      <button type="button" data-sprache="de" lang="de" aria-label="Deutsch" aria-pressed="true">DE</button>
+      <button type="button" data-sprache="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+    </div>
+    <button class="korb-knopf" type="button" id="korb-oeffnen"><span data-i18n="korb">Warenkorb</span> (<span id="korb-zahl">0</span>)</button>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-text">
-        <h1>Shirts für Menschen, die sowieso voller Katzenhaare sind.</h1>
-        <p>Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.</p>
-        <a class="knopf" href="#shirts">Shirts ansehen</a>
+        <h1 data-i18n="hero.h1">Shirts für Menschen, die sowieso voller Katzenhaare sind.</h1>
+        <p data-i18n="hero.p">Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.</p>
+        <a class="knopf" href="#shirts" data-i18n="hero.cta">Shirts ansehen</a>
       </div>
 
       <div class="katze" aria-hidden="true">
@@ -297,15 +308,15 @@
 
     <section class="abschnitt" id="shirts">
       <div class="filter-kopf">
-        <h2>Welche Fellfarbe hat deine Katze?</h2>
-        <p>Wir zeigen dir die Shirts, auf denen man ihre Haare kaum sieht.</p>
+        <h2 data-i18n="filter.h2">Welche Fellfarbe hat deine Katze?</h2>
+        <p data-i18n="filter.p">Wir zeigen dir die Shirts, auf denen man ihre Haare kaum sieht.</p>
       </div>
-      <div class="fellwahl" role="group" aria-label="Fellfarbe">
-        <button class="fell ohne" type="button" data-fell="" aria-pressed="true">Alle Shirts</button>
-        <button class="fell" type="button" data-fell="schwarz" style="--fell:#1b1924" aria-pressed="false">Schwarz</button>
-        <button class="fell" type="button" data-fell="weiss" style="--fell:#ffffff" aria-pressed="false">Weiss</button>
-        <button class="fell" type="button" data-fell="rot" style="--fell:#e8873a" aria-pressed="false">Rot getigert</button>
-        <button class="fell" type="button" data-fell="grau" style="--fell:#9a9ba8" aria-pressed="false">Grau</button>
+      <div class="fellwahl" role="group" aria-label="Fellfarbe" data-i18n-aria="fellfarbe">
+        <button class="fell ohne" type="button" data-fell="" aria-pressed="true" data-i18n="fell.alle">Alle Shirts</button>
+        <button class="fell" type="button" data-fell="schwarz" style="--fell:#1b1924" aria-pressed="false" data-i18n="fell.schwarz">Schwarz</button>
+        <button class="fell" type="button" data-fell="weiss" style="--fell:#ffffff" aria-pressed="false" data-i18n="fell.weiss">Weiss</button>
+        <button class="fell" type="button" data-fell="rot" style="--fell:#e8873a" aria-pressed="false" data-i18n="fell.rot">Rot getigert</button>
+        <button class="fell" type="button" data-fell="grau" style="--fell:#9a9ba8" aria-pressed="false" data-i18n="fell.grau">Grau</button>
       </div>
       <p class="treffer" id="treffer" aria-live="polite"></p>
       <ul class="regal" id="regal"></ul>
@@ -314,26 +325,26 @@
     <section class="abschnitt werkstatt" id="werkstatt">
       <div class="werkstatt-raster">
         <div>
-          <h2>Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.</h2>
-          <p>Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
+          <h2 data-i18n="werk.h2">Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.</h2>
+          <p data-i18n="werk.p">Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
         </div>
         <dl class="fakten">
-          <div><dt>Stoff</dt><dd>100 % Bio-Baumwolle, 180 g/m², vorgewaschen</dd></div>
-          <div><dt>Druck</dt><dd>Siebdruck von Hand mit wasserbasierten Farben</dd></div>
-          <div><dt>Versand</dt><dd>In 3 bis 5 Werktagen bei dir, im Kartonumschlag</dd></div>
-          <div><dt>Rückgabe</dt><dd>30 Tage, auch wenn schon Katzenhaare dran sind</dd></div>
+          <div><dt data-i18n="f0.t">Stoff</dt><dd data-i18n="f0.d">100 % Bio-Baumwolle, 180 g/m², vorgewaschen</dd></div>
+          <div><dt data-i18n="f1.t">Druck</dt><dd data-i18n="f1.d">Siebdruck von Hand mit wasserbasierten Farben</dd></div>
+          <div><dt data-i18n="f2.t">Versand</dt><dd data-i18n="f2.d">In 3 bis 5 Werktagen bei dir, im Kartonumschlag</dd></div>
+          <div><dt data-i18n="f3.t">Rückgabe</dt><dd data-i18n="f3.d">30 Tage, auch wenn schon Katzenhaare dran sind</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="abschnitt post" id="post">
       <div class="post-innen">
-        <h2>Neue Motive zuerst sehen</h2>
-        <p>Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.</p>
+        <h2 data-i18n="post.h2">Neue Motive zuerst sehen</h2>
+        <p data-i18n="post.p">Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.</p>
         <form id="post-form">
-          <label class="nur-screenreader" for="mail">E-Mail-Adresse</label>
+          <label class="nur-screenreader" for="mail" data-i18n="post.label">E-Mail-Adresse</label>
           <input id="mail" type="email" required placeholder="deine@adresse.ch" autocomplete="email">
-          <button class="knopf" type="submit">Newsletter abonnieren</button>
+          <button class="knopf" type="submit" data-i18n="post.knopf">Newsletter abonnieren</button>
         </form>
         <p class="post-meldung" id="post-meldung" aria-live="polite"></p>
       </div>
@@ -343,24 +354,24 @@
   <footer class="fuss">
     <a class="logo" href="#">Schnurrwerk</a>
     <ul>
-      <li><a href="#">Versand</a></li>
-      <li><a href="#">Rückgabe</a></li>
-      <li><a href="#">Grössentabelle</a></li>
-      <li><a href="#">Kontakt</a></li>
-      <li><a href="#">Impressum</a></li>
+      <li><a href="#" data-i18n="fuss.versand">Versand</a></li>
+      <li><a href="#" data-i18n="fuss.rueckgabe">Rückgabe</a></li>
+      <li><a href="#" data-i18n="fuss.groessen">Grössentabelle</a></li>
+      <li><a href="#" data-i18n="fuss.kontakt">Kontakt</a></li>
+      <li><a href="#" data-i18n="fuss.impressum">Impressum</a></li>
     </ul>
     <small>© 2026 Schnurrwerk</small>
   </footer>
 
   <dialog class="korb" id="korb" aria-labelledby="korb-titel">
     <header>
-      <h2 id="korb-titel">Warenkorb</h2>
-      <button class="korb-zu" type="button" id="korb-schliessen">Schliessen</button>
+      <h2 id="korb-titel" data-i18n="korb">Warenkorb</h2>
+      <button class="korb-zu" type="button" id="korb-schliessen" data-i18n="korb.zu">Schliessen</button>
     </header>
     <ul class="korb-liste" id="korb-liste"></ul>
     <footer>
-      <div class="korb-summe"><span>Summe</span><span id="korb-summe">CHF 0.00</span></div>
-      <button class="knopf" type="button" id="kasse">Zur Kasse</button>
+      <div class="korb-summe"><span data-i18n="korb.summe">Summe</span><span id="korb-summe">CHF 0.00</span></div>
+      <button class="knopf" type="button" id="kasse" data-i18n="korb.kasse">Zur Kasse</button>
       <p class="korb-hinweis" id="korb-hinweis" aria-live="polite"></p>
     </footer>
   </dialog>
@@ -373,86 +384,205 @@
     const augenpaar = (x, y, f) => [-11, 11].map(d =>
       `<ellipse cx="${x + d}" cy="${y}" rx="9" ry="7" fill="${f}"/><ellipse cx="${x + d}" cy="${y}" rx="2.2" ry="6" fill="${T}"/>`).join('');
 
+    // Texte in beiden Sprachen
+    const TEXTE = {
+      de: {
+        titel: 'Schnurrwerk – T-Shirts mit Katzenmotiven',
+        hinweis: 'Gratis Versand ab CHF 80 in der ganzen Schweiz',
+        nav: 'Hauptnavigation', sprache: 'Sprache', fellfarbe: 'Fellfarbe',
+        'nav.shirts': 'Shirts', 'nav.werkstatt': 'Werkstatt', 'nav.post': 'Newsletter',
+        korb: 'Warenkorb', 'korb.zu': 'Schliessen', 'korb.summe': 'Summe', 'korb.kasse': 'Zur Kasse',
+        'korb.leer': 'Dein Warenkorb ist leer. Such dir oben ein Shirt aus.',
+        'korb.hinweis': 'Die Kasse ist in dieser Vorschau noch nicht angeschlossen.',
+        'korb.weg': 'Entfernen', 'korb.rein': 'In den Warenkorb',
+        'hero.h1': 'Shirts für Menschen, die sowieso voller Katzenhaare sind.',
+        'hero.p': 'Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.',
+        'hero.cta': 'Shirts ansehen',
+        'filter.h2': 'Welche Fellfarbe hat deine Katze?',
+        'filter.p': 'Wir zeigen dir die Shirts, auf denen man ihre Haare kaum sieht.',
+        'fell.alle': 'Alle Shirts', 'fell.schwarz': 'Schwarz', 'fell.weiss': 'Weiss', 'fell.rot': 'Rot getigert', 'fell.grau': 'Grau',
+        haar: { schwarz: 'schwarze', weiss: 'weisse', rot: 'rot getigerte', grau: 'graue' },
+        und: ' und ',
+        tarnt: haare => `Tarnt ${haare} Haare`,
+        treffer: (n, haar) => `${n} Shirts, auf denen man ${haar} Haare kaum sieht.`,
+        groesse: 'Grösse', groesseFuer: name => `Grösse für ${name}`, shirt: name => `T-Shirt ${name}`,
+        gemeldet: (name, g) => `Im Warenkorb: ${name}, Grösse ${g}`,
+        'werk.h2': 'Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.',
+        'werk.p': 'Schnurrwerk ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.',
+        'f0.t': 'Stoff', 'f0.d': '100 % Bio-Baumwolle, 180 g/m², vorgewaschen',
+        'f1.t': 'Druck', 'f1.d': 'Siebdruck von Hand mit wasserbasierten Farben',
+        'f2.t': 'Versand', 'f2.d': 'In 3 bis 5 Werktagen bei dir, im Kartonumschlag',
+        'f3.t': 'Rückgabe', 'f3.d': '30 Tage, auch wenn schon Katzenhaare dran sind',
+        'post.h2': 'Neue Motive zuerst sehen',
+        'post.p': 'Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.',
+        'post.label': 'E-Mail-Adresse', 'post.platzhalter': 'deine@adresse.ch', 'post.knopf': 'Newsletter abonnieren',
+        'post.meldung': 'Newsletter abonniert. Die nächste Mail kommt mit dem nächsten Motiv.',
+        'fuss.versand': 'Versand', 'fuss.rueckgabe': 'Rückgabe', 'fuss.groessen': 'Grössentabelle', 'fuss.kontakt': 'Kontakt', 'fuss.impressum': 'Impressum',
+      },
+      en: {
+        titel: 'Schnurrwerk – Cat T-shirts',
+        hinweis: 'Free shipping in Switzerland on orders over CHF 80',
+        nav: 'Main navigation', sprache: 'Language', fellfarbe: 'Fur colour',
+        'nav.shirts': 'Shirts', 'nav.werkstatt': 'Workshop', 'nav.post': 'Newsletter',
+        korb: 'Cart', 'korb.zu': 'Close', 'korb.summe': 'Total', 'korb.kasse': 'Check out',
+        'korb.leer': 'Your cart is empty. Pick a shirt above.',
+        'korb.hinweis': 'Checkout is not connected in this preview yet.',
+        'korb.weg': 'Remove', 'korb.rein': 'Add to cart',
+        'hero.h1': 'Shirts for people who are covered in cat hair anyway.',
+        'hero.p': 'Eight designs, printed by hand on organic cotton. Pick the colour that hides your cat’s fur best.',
+        'hero.cta': 'Browse shirts',
+        'filter.h2': 'What colour is your cat?',
+        'filter.p': 'We’ll show you the shirts that hide their hair best.',
+        'fell.alle': 'All shirts', 'fell.schwarz': 'Black', 'fell.weiss': 'White', 'fell.rot': 'Ginger tabby', 'fell.grau': 'Grey',
+        haar: { schwarz: 'black', weiss: 'white', rot: 'ginger', grau: 'grey' },
+        und: ' and ',
+        tarnt: haare => `Hides ${haare} hair`,
+        treffer: (n, haar) => `${n} shirts that hide ${haar} hair.`,
+        groesse: 'Size', groesseFuer: name => `Size for ${name}`, shirt: name => `${name} T-shirt`,
+        gemeldet: (name, g) => `Added to cart: ${name}, size ${g}`,
+        'werk.h2': 'Two people, one screen-printing press, three cats in the way.',
+        'werk.p': 'Schnurrwerk is a small workshop in Zurich. We draw every design ourselves, usually from whichever cat is lying on the drawing table. We only print once you order.',
+        'f0.t': 'Fabric', 'f0.d': '100% organic cotton, 180 g/m², pre-washed',
+        'f1.t': 'Print', 'f1.d': 'Screen-printed by hand with water-based inks',
+        'f2.t': 'Shipping', 'f2.d': 'With you in 3 to 5 working days, in a cardboard mailer',
+        'f3.t': 'Returns', 'f3.d': '30 days, even if there’s cat hair on it already',
+        'post.h2': 'See new designs first',
+        'post.p': 'We only write when a new shirt is ready. That happens about once a month.',
+        'post.label': 'Email address', 'post.platzhalter': 'you@example.com', 'post.knopf': 'Subscribe to newsletter',
+        'post.meldung': 'Subscribed to the newsletter. The next email comes with the next design.',
+        'fuss.versand': 'Shipping', 'fuss.rueckgabe': 'Returns', 'fuss.groessen': 'Size guide', 'fuss.kontakt': 'Contact', 'fuss.impressum': 'Legal notice',
+      },
+    };
+
     const SHIRTS = [
-      { id: 'brotlaib', name: 'Brotlaib', preis: 39, stoff: '#f4f1ea', tarnt: ['weiss'],
-        motiv: `<path d="M205 182 Q220 180 214 160" fill="none" stroke="#e8873a" stroke-width="10" stroke-linecap="round"/>
+      { id: 'brotlaib', name: { de: 'Brotlaib', en: 'Loaf' }, preis: 39, stoff: '#f4f1ea', tarnt: ['weiss'],
+        motiv: () => `<path d="M205 182 Q220 180 214 160" fill="none" stroke="#e8873a" stroke-width="10" stroke-linecap="round"/>
           <path d="M92 186 Q92 134 150 134 Q208 134 208 186 Z" fill="#e8873a"/>
           <path d="M152 137 v14 M168 139 v14 M184 144 v12" stroke="#b85f1f" stroke-width="5" stroke-linecap="round"/>
           ${ohr(112, 124, '#e8873a')}<circle cx="112" cy="140" r="24" fill="#e8873a"/>
           <path d="M100 140 q5 5 10 0 M115 140 q5 5 10 0" fill="none" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/>` },
-      { id: 'mitternacht', name: 'Mitternacht', preis: 42, stoff: '#262335', tarnt: ['schwarz'],
-        motiv: `<circle cx="150" cy="150" r="50" fill="${GELB}"/>
+      { id: 'mitternacht', name: { de: 'Mitternacht', en: 'Midnight' }, preis: 42, stoff: '#262335', tarnt: ['schwarz'],
+        motiv: () => `<circle cx="150" cy="150" r="50" fill="${GELB}"/>
           <path d="M168 190 Q198 196 190 166" fill="none" stroke="#0f0e14" stroke-width="8" stroke-linecap="round"/>
           <ellipse cx="150" cy="172" rx="22" ry="28" fill="#0f0e14"/>
           ${ohr(150, 126, '#0f0e14')}<circle cx="150" cy="136" r="17" fill="#0f0e14"/>` },
-      { id: 'taschenkatze', name: 'Taschenkatze', preis: 39, stoff: '#b9bac6', tarnt: ['grau'],
-        motiv: `${ohr(192, 116, T)}<circle cx="192" cy="130" r="18" fill="${T}"/>
+      { id: 'taschenkatze', name: { de: 'Taschenkatze', en: 'Pocket Cat' }, preis: 39, stoff: '#b9bac6', tarnt: ['grau'],
+        motiv: () => `${ohr(192, 116, T)}<circle cx="192" cy="130" r="18" fill="${T}"/>
           <circle cx="185" cy="124" r="3.2" fill="${GELB}"/><circle cx="199" cy="124" r="3.2" fill="${GELB}"/>
           <path d="M168 132 h48 v38 q0 8 -8 8 h-32 q-8 0 -8 -8 Z" fill="#a3a4b2" stroke="${T}" stroke-width="3" stroke-linejoin="round"/>` },
-      { id: 'langkatze', name: 'Langkatze', preis: 42, stoff: '#d9772f', tarnt: ['rot'],
-        motiv: `<path d="M212 150 Q234 142 226 118" fill="none" stroke="#f6ead7" stroke-width="9" stroke-linecap="round"/>
+      { id: 'langkatze', name: { de: 'Langkatze', en: 'Long Cat' }, preis: 42, stoff: '#d9772f', tarnt: ['rot'],
+        motiv: () => `<path d="M212 150 Q234 142 226 118" fill="none" stroke="#f6ead7" stroke-width="9" stroke-linecap="round"/>
           <path d="M102 158 v22 M116 158 v22 M188 158 v22 M202 158 v22" stroke="#f6ead7" stroke-width="9" stroke-linecap="round"/>
           <rect x="84" y="140" width="132" height="28" rx="14" fill="#f6ead7"/>
           ${ohr(92, 124, '#f6ead7')}<circle cx="92" cy="140" r="18" fill="#f6ead7"/>
           <circle cx="86" cy="138" r="2.4" fill="${T}"/><circle cx="98" cy="138" r="2.4" fill="${T}"/>` },
-      { id: 'miau', name: 'Miau', preis: 39, stoff: '#b7b0f2', tarnt: ['grau'],
-        motiv: `<text x="146" y="166" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="52" fill="${T}">miau</text>
+      { id: 'miau', name: { de: 'Miau', en: 'Meow' }, preis: 39, stoff: '#b7b0f2', tarnt: ['grau'],
+        motiv: () => `<text x="${sprache === 'de' ? 146 : 140}" y="166" text-anchor="middle" font-family="Bagel Fat One, sans-serif" font-size="${sprache === 'de' ? 52 : 46}" fill="${T}">${sprache === 'de' ? 'miau' : 'meow'}</text>
           <path d="M206 160 Q236 162 228 128" fill="none" stroke="${T}" stroke-width="8" stroke-linecap="round"/>` },
-      { id: 'zehenbohnen', name: 'Zehenbohnen', preis: 39, stoff: '#17151f', tarnt: ['schwarz'],
-        motiv: `<g fill="${ROSA}"><path d="M150 148 Q184 150 182 176 Q180 194 150 190 Q120 194 118 176 Q116 150 150 148 Z"/>
+      { id: 'zehenbohnen', name: { de: 'Zehenbohnen', en: 'Toe Beans' }, preis: 39, stoff: '#17151f', tarnt: ['schwarz'],
+        motiv: () => `<g fill="${ROSA}"><path d="M150 148 Q184 150 182 176 Q180 194 150 190 Q120 194 118 176 Q116 150 150 148 Z"/>
           <ellipse cx="110" cy="140" rx="11" ry="14" transform="rotate(-22 110 140)"/><ellipse cx="136" cy="120" rx="11" ry="15" transform="rotate(-6 136 120)"/>
           <ellipse cx="164" cy="120" rx="11" ry="15" transform="rotate(6 164 120)"/><ellipse cx="190" cy="140" rx="11" ry="14" transform="rotate(22 190 140)"/></g>` },
-      { id: 'schubser', name: 'Schubser', preis: 45, stoff: '#e6d6b8', tarnt: ['weiss', 'rot'],
-        motiv: `${ohr(104, 122, T)}<circle cx="104" cy="138" r="20" fill="${T}"/>
+      { id: 'schubser', name: { de: 'Schubser', en: 'The Nudge' }, preis: 45, stoff: '#e6d6b8', tarnt: ['weiss', 'rot'],
+        motiv: () => `${ohr(104, 122, T)}<circle cx="104" cy="138" r="20" fill="${T}"/>
           <circle cx="97" cy="134" r="3.2" fill="${GELB}"/><circle cx="111" cy="134" r="3.2" fill="${GELB}"/>
           <rect x="100" y="152" width="78" height="17" rx="8.5" fill="${T}"/>
           <path d="M84 172 H190" stroke="${T}" stroke-width="4" stroke-linecap="round"/>
           <rect x="186" y="146" width="20" height="24" rx="3" transform="rotate(28 196 158)" fill="#fff" stroke="${T}" stroke-width="3"/>
           <path d="M214 140 l8 -6 M218 152 l10 -2" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/>` },
-      { id: 'nachtaugen', name: 'Nachtaugen', preis: 42, stoff: '#4c4b58', tarnt: ['schwarz', 'grau'],
-        motiv: `${augenpaar(122, 124, GELB)}${augenpaar(178, 150, '#8ee0a1')}${augenpaar(128, 180, GELB)}` },
+      { id: 'nachtaugen', name: { de: 'Nachtaugen', en: 'Night Eyes' }, preis: 42, stoff: '#4c4b58', tarnt: ['schwarz', 'grau'],
+        motiv: () => `${augenpaar(122, 124, GELB)}${augenpaar(178, 150, '#8ee0a1')}${augenpaar(128, 180, GELB)}` },
     ];
 
-    const FELL = { schwarz: 'schwarze', weiss: 'weisse', rot: 'rot getigerte', grau: 'graue' };
+    // Zustand
+    const SPEICHER = 'schnurrwerk-sprache';
+    let sprache = 'de';
+    try { sprache = localStorage.getItem(SPEICHER) || ''; } catch (e) { sprache = ''; }
+    if (!TEXTE[sprache]) sprache = (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
+    let fell = '';
+    const posten = [];
+    let kasseGedrueckt = false, postAbonniert = false;
+
+    const t = k => TEXTE[sprache][k];
     const chf = n => 'CHF ' + n.toFixed(2);
-    const shirtSvg = s => `<svg viewBox="0 0 300 300" role="img" aria-label="T-Shirt ${s.name}">
+    const shirtSvg = s => `<svg viewBox="0 0 300 300" role="img" aria-label="${t('shirt')(s.name[sprache])}">
       <path d="M104 36 Q150 70 196 36 L268 70 L290 132 L240 150 L234 124 L234 268 Q150 280 66 268 L66 124 L60 150 L10 132 L32 70 Z"
         fill="${s.stoff}" stroke="${T}" stroke-opacity=".18" stroke-width="2" stroke-linejoin="round"/>
       <path d="M104 36 Q150 70 196 36" fill="none" stroke="${T}" stroke-opacity=".28" stroke-width="7" stroke-linecap="round"/>
-      ${s.motiv}</svg>`;
+      ${s.motiv()}</svg>`;
 
-    // Regal
     const regal = document.getElementById('regal');
-    regal.innerHTML = SHIRTS.map(s => `
-      <li class="shirt" data-tarnt="${s.tarnt.join(' ')}">
-        <div class="shirt-bild">${shirtSvg(s)}</div>
-        <div class="shirt-zeile"><h3>${s.name}</h3><span class="preis">${chf(s.preis)}</span></div>
-        <p class="tarnt">Tarnt ${s.tarnt.map(f => FELL[f]).join(' und ')} Haare</p>
-        <fieldset class="groessen"><legend class="nur-screenreader">Grösse für ${s.name}</legend>
-          ${['S', 'M', 'L', 'XL'].map(g => `<label><input type="radio" name="g-${s.id}" value="${g}"${g === 'M' ? ' checked' : ''}><span>${g}</span></label>`).join('')}
-        </fieldset>
-        <button class="knopf" type="button" data-id="${s.id}">In den Warenkorb</button>
-      </li>`).join('');
-
-    // Fellfarben-Filter
     const treffer = document.getElementById('treffer');
-    document.querySelector('.fellwahl').addEventListener('click', e => {
-      const knopf = e.target.closest('.fell');
-      if (!knopf) return;
-      const fell = knopf.dataset.fell;
-      document.querySelectorAll('.fell').forEach(k => k.setAttribute('aria-pressed', k === knopf));
+    const korb = document.getElementById('korb');
+
+    function zeichneRegal() {
+      const gewaehlt = {};
+      regal.querySelectorAll('input:checked').forEach(i => { gewaehlt[i.name] = i.value; });
+      regal.innerHTML = SHIRTS.map(s => `
+        <li class="shirt" data-tarnt="${s.tarnt.join(' ')}">
+          <div class="shirt-bild">${shirtSvg(s)}</div>
+          <div class="shirt-zeile"><h3>${s.name[sprache]}</h3><span class="preis">${chf(s.preis)}</span></div>
+          <p class="tarnt">${t('tarnt')(s.tarnt.map(f => t('haar')[f]).join(t('und')))}</p>
+          <fieldset class="groessen"><legend class="nur-screenreader">${t('groesseFuer')(s.name[sprache])}</legend>
+            ${['S', 'M', 'L', 'XL'].map(g => `<label><input type="radio" name="g-${s.id}" value="${g}"${g === (gewaehlt['g-' + s.id] || 'M') ? ' checked' : ''}><span>${g}</span></label>`).join('')}
+          </fieldset>
+          <button class="knopf" type="button" data-id="${s.id}">${t('korb.rein')}</button>
+        </li>`).join('');
+      filtere();
+    }
+
+    function filtere() {
+      document.querySelectorAll('.fell').forEach(k => k.setAttribute('aria-pressed', k.dataset.fell === fell));
       let n = 0;
       regal.querySelectorAll('.shirt').forEach(li => {
         const passt = !fell || li.dataset.tarnt.split(' ').includes(fell);
         li.hidden = !passt;
         if (passt) n++;
       });
-      treffer.textContent = fell ? `${n} Shirts, auf denen man ${FELL[fell]} Haare kaum sieht.` : '';
+      treffer.textContent = fell ? t('treffer')(n, t('haar')[fell]) : '';
+    }
+
+    function zeichneKorb() {
+      document.getElementById('korb-zahl').textContent = posten.length;
+      document.getElementById('korb-summe').textContent = chf(posten.reduce((s, p) => s + p.shirt.preis, 0));
+      document.getElementById('kasse').disabled = !posten.length;
+      document.getElementById('korb-hinweis').textContent = kasseGedrueckt ? t('korb.hinweis') : '';
+      document.getElementById('korb-liste').innerHTML = posten.length
+        ? posten.map((p, i) => `<li>${shirtSvg(p.shirt)}
+            <div><strong>${p.shirt.name[sprache]}</strong><small>${t('groesse')} ${p.groesse}</small><br>
+            <button class="korb-weg" type="button" data-i="${i}">${t('korb.weg')}</button></div>
+            <span>${chf(p.shirt.preis)}</span></li>`).join('')
+        : `<li class="korb-leer" style="display:block;border:0">${t('korb.leer')}</li>`;
+    }
+
+    // Sprache anwenden: feste Texte, dann alles Gezeichnete
+    function setzeSprache(neu) {
+      sprache = neu;
+      try { localStorage.setItem(SPEICHER, neu); } catch (e) {}
+      document.documentElement.lang = neu === 'de' ? 'de-CH' : 'en';
+      document.title = t('titel');
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+      document.getElementById('mail').placeholder = t('post.platzhalter');
+      document.getElementById('post-meldung').textContent = postAbonniert ? t('post.meldung') : '';
+      document.querySelectorAll('.sprache button').forEach(k => k.setAttribute('aria-pressed', k.dataset.sprache === neu));
+      zeichneRegal();
+      zeichneKorb();
+    }
+    document.querySelector('.sprache').addEventListener('click', e => {
+      const knopf = e.target.closest('button[data-sprache]');
+      if (knopf && knopf.dataset.sprache !== sprache) setzeSprache(knopf.dataset.sprache);
+    });
+
+    // Fellfarben-Filter
+    document.querySelector('.fellwahl').addEventListener('click', e => {
+      const knopf = e.target.closest('.fell');
+      if (!knopf) return;
+      fell = knopf.dataset.fell;
+      filtere();
     });
 
     // Warenkorb
-    const korb = document.getElementById('korb');
-    const posten = [];
     const meldung = document.getElementById('meldung');
     let meldungUhr;
     function melde(text) {
@@ -461,47 +591,37 @@
       clearTimeout(meldungUhr);
       meldungUhr = setTimeout(() => meldung.classList.remove('sichtbar'), 2600);
     }
-    function zeichneKorb() {
-      document.getElementById('korb-zahl').textContent = posten.length;
-      document.getElementById('korb-summe').textContent = chf(posten.reduce((s, p) => s + p.shirt.preis, 0));
-      document.getElementById('kasse').disabled = !posten.length;
-      document.getElementById('korb-hinweis').textContent = '';
-      document.getElementById('korb-liste').innerHTML = posten.length
-        ? posten.map((p, i) => `<li>${shirtSvg(p.shirt)}
-            <div><strong>${p.shirt.name}</strong><small>Grösse ${p.groesse}</small><br>
-            <button class="korb-weg" type="button" data-i="${i}">Entfernen</button></div>
-            <span>${chf(p.shirt.preis)}</span></li>`).join('')
-        : '<li class="korb-leer" style="display:block;border:0">Dein Warenkorb ist leer. Such dir oben ein Shirt aus.</li>';
-    }
     regal.addEventListener('click', e => {
       const knopf = e.target.closest('button[data-id]');
       if (!knopf) return;
       const shirt = SHIRTS.find(s => s.id === knopf.dataset.id);
       const groesse = regal.querySelector(`input[name="g-${shirt.id}"]:checked`).value;
       posten.push({ shirt, groesse });
+      kasseGedrueckt = false;
       zeichneKorb();
-      melde(`Im Warenkorb: ${shirt.name}, Grösse ${groesse}`);
+      melde(t('gemeldet')(shirt.name[sprache], groesse));
     });
     document.getElementById('korb-liste').addEventListener('click', e => {
       const weg = e.target.closest('.korb-weg');
       if (!weg) return;
       posten.splice(+weg.dataset.i, 1);
+      kasseGedrueckt = false;
       zeichneKorb();
     });
     document.getElementById('korb-oeffnen').addEventListener('click', () => korb.showModal());
     document.getElementById('korb-schliessen').addEventListener('click', () => korb.close());
     korb.addEventListener('click', e => { if (e.target === korb) korb.close(); });
-    document.getElementById('kasse').addEventListener('click', () => {
-      document.getElementById('korb-hinweis').textContent = 'Die Kasse ist in dieser Vorschau noch nicht angeschlossen.';
-    });
-    zeichneKorb();
+    document.getElementById('kasse').addEventListener('click', () => { kasseGedrueckt = true; zeichneKorb(); });
 
     // Newsletter
     document.getElementById('post-form').addEventListener('submit', e => {
       e.preventDefault();
       e.target.reset();
-      document.getElementById('post-meldung').textContent = 'Newsletter abonniert. Die nächste Mail kommt mit dem nächsten Motiv.';
+      postAbonniert = true;
+      document.getElementById('post-meldung').textContent = t('post.meldung');
     });
+
+    setzeSprache(sprache);
 
     // Die Katze schaut dem Zeiger nach; je näher, desto grösser die Pupillen.
     const katze = document.getElementById('katze');
