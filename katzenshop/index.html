@@ -230,6 +230,16 @@
     .korb footer .knopf:disabled { opacity: .4; cursor: not-allowed; }
     .korb-hinweis { margin-top: .75rem; font-size: .9rem; color: var(--grau); min-height: 1.4em; }
 
+    .info { width: min(32rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 1.5rem; background: #fff; color: var(--tinte); }
+    .info::backdrop { background: rgb(27 25 36 / .55); }
+    .info header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--linie); }
+    .info h2 { font-family: var(--display); font-weight: 400; font-size: 1.6rem; line-height: 1.1; }
+    #info-inhalt { padding: 1.25rem 1.5rem 1.75rem; }
+    .info table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    .info th, .info td { text-align: left; padding: .6rem 0; border-bottom: 1px solid var(--linie); font-variant-numeric: tabular-nums; }
+    .info th { font-weight: 600; }
+    .info p { color: var(--grau); font-size: .95rem; }
+
     .meldung {
       position: fixed; left: 50%; bottom: 1.5rem; z-index: 30;
       transform: translate(-50%, 200%);
@@ -359,11 +369,11 @@
   <footer class="fuss">
     <a class="logo" href="#">Miau Studio</a>
     <ul>
-      <li><a href="#" data-i18n="fuss.versand">Versand</a></li>
-      <li><a href="#" data-i18n="fuss.rueckgabe">Rückgabe</a></li>
-      <li><a href="#" data-i18n="fuss.groessen">Grössentabelle</a></li>
-      <li><a href="#" data-i18n="fuss.kontakt">Kontakt</a></li>
-      <li><a href="#" data-i18n="fuss.impressum">Impressum</a></li>
+      <li><a href="#werkstatt" data-i18n="fuss.versand">Versand</a></li>
+      <li><a href="#werkstatt" data-i18n="fuss.rueckgabe">Rückgabe</a></li>
+      <li><a href="#" data-info="groessen" data-i18n="fuss.groessen">Grössentabelle</a></li>
+      <li><a href="#" data-info="kontakt" data-i18n="fuss.kontakt">Kontakt</a></li>
+      <li><a href="#" data-info="impressum" data-i18n="fuss.impressum">Impressum</a></li>
     </ul>
     <small>© 2026 Miau Studio</small>
   </footer>
@@ -379,6 +389,14 @@
       <button class="knopf" type="button" id="kasse" data-i18n="korb.kasse">Zur Kasse</button>
       <p class="korb-hinweis" id="korb-hinweis" aria-live="polite"></p>
     </footer>
+  </dialog>
+
+  <dialog class="info" id="info" aria-labelledby="info-titel">
+    <header>
+      <h2 id="info-titel"></h2>
+      <button class="korb-zu" type="button" id="info-schliessen" data-i18n="korb.zu">Schliessen</button>
+    </header>
+    <div id="info-inhalt"></div>
   </dialog>
 
   <div class="meldung" id="meldung" role="status"></div>
@@ -422,6 +440,10 @@
         'post.p': 'Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.',
         'post.label': 'E-Mail-Adresse', 'post.platzhalter': 'deine@adresse.ch', 'post.knopf': 'Newsletter abonnieren',
         'post.meldung': 'Newsletter abonniert. Die nächste Mail kommt mit dem nächsten Motiv.',
+        'info.groessen': 'Grössentabelle', 'info.kontakt': 'Kontakt', 'info.impressum': 'Impressum',
+        'info.folgt': 'Diese Angaben fehlen in der Vorschau noch und kommen vor dem Start des Shops dazu.',
+        'mass.groesse': 'Grösse', 'mass.breite': 'Brustbreite', 'mass.laenge': 'Länge',
+        'mass.hinweis': 'Flach liegend gemessen. Unisex-Schnitt: Wenn du zwischen zwei Grössen liegst, nimm die grössere.',
         'fuss.versand': 'Versand', 'fuss.rueckgabe': 'Rückgabe', 'fuss.groessen': 'Grössentabelle', 'fuss.kontakt': 'Kontakt', 'fuss.impressum': 'Impressum',
       },
       en: {
@@ -455,6 +477,10 @@
         'post.p': 'We only write when a new shirt is ready. That happens about once a month.',
         'post.label': 'Email address', 'post.platzhalter': 'you@example.com', 'post.knopf': 'Subscribe to newsletter',
         'post.meldung': 'Subscribed to the newsletter. The next email comes with the next design.',
+        'info.groessen': 'Size guide', 'info.kontakt': 'Contact', 'info.impressum': 'Legal notice',
+        'info.folgt': 'These details are still missing in this preview and will be added before the shop opens.',
+        'mass.groesse': 'Size', 'mass.breite': 'Chest width', 'mass.laenge': 'Length',
+        'mass.hinweis': 'Measured lying flat. Unisex cut: if you are between two sizes, take the larger one.',
         'fuss.versand': 'Shipping', 'fuss.rueckgabe': 'Returns', 'fuss.groessen': 'Size guide', 'fuss.kontakt': 'Contact', 'fuss.impressum': 'Legal notice',
       },
     };
@@ -573,6 +599,7 @@
       document.querySelectorAll('.sprache button').forEach(k => k.setAttribute('aria-pressed', k.dataset.sprache === neu));
       zeichneRegal();
       zeichneKorb();
+      zeichneInfo();
     }
     document.querySelector('.sprache').addEventListener('click', e => {
       const knopf = e.target.closest('button[data-sprache]');
@@ -617,6 +644,31 @@
     document.getElementById('korb-schliessen').addEventListener('click', () => korb.close());
     korb.addEventListener('click', e => { if (e.target === korb) korb.close(); });
     document.getElementById('kasse').addEventListener('click', () => { kasseGedrueckt = true; zeichneKorb(); });
+
+    // Grössentabelle, Kontakt, Impressum
+    const info = document.getElementById('info');
+    const MASSE = [['S', 48, 68], ['M', 51, 71], ['L', 54, 74], ['XL', 57, 76]];
+    let infoThema = '';
+    function zeichneInfo() {
+      if (!infoThema) return;
+      const mass = cm => sprache === 'de' ? `${cm} cm` : `${(Math.round(cm / 2.54 * 2) / 2)} in`;
+      document.getElementById('info-titel').textContent = t('info.' + infoThema);
+      document.getElementById('info-inhalt').innerHTML = infoThema === 'groessen'
+        ? `<table><thead><tr><th scope="col">${t('mass.groesse')}</th><th scope="col">${t('mass.breite')}</th><th scope="col">${t('mass.laenge')}</th></tr></thead>
+            <tbody>${MASSE.map(([g, b, l]) => `<tr><th scope="row">${g}</th><td>${mass(b)}</td><td>${mass(l)}</td></tr>`).join('')}</tbody></table>
+            <p>${t('mass.hinweis')}</p>`
+        : `<p>${t('info.folgt')}</p>`;
+    }
+    document.querySelector('.fuss').addEventListener('click', e => {
+      const link = e.target.closest('[data-info]');
+      if (!link) return;
+      e.preventDefault();
+      infoThema = link.dataset.info;
+      zeichneInfo();
+      info.showModal();
+    });
+    document.getElementById('info-schliessen').addEventListener('click', () => info.close());
+    info.addEventListener('click', e => { if (e.target === info) info.close(); });
 
     // Newsletter
     document.getElementById('post-form').addEventListener('submit', e => {
