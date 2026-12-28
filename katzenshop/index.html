@@ -55,13 +55,8 @@
       transition: background-color .15s, color .15s;
     }
     .knopf:hover { background: var(--auge); color: var(--tinte); }
-    .knopf-hell { background: transparent; color: var(--tinte); }
 
-    /* Hinweisleiste + Kopf */
-    .hinweis {
-      background: var(--tinte); color: #fff;
-      text-align: center; font-size: .9rem; padding: .5rem var(--rand);
-    }
+    /* Kopf */
     .kopf {
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; gap: 2rem;
@@ -157,8 +152,7 @@
       background: var(--flieder-hell); border-radius: 1.5rem;
       padding: 1.25rem; aspect-ratio: 1;
     }
-    .shirt-bild svg { display: block; width: 100%; height: 100%; transition: transform .25s; }
-    .shirt:hover .shirt-bild svg { transform: rotate(-3deg) scale(1.03); }
+    .shirt-bild svg { display: block; width: 100%; height: 100%; }
     .shirt-zeile { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1rem; }
     .shirt h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.1; }
     .preis { font-weight: 700; white-space: nowrap; }
@@ -223,7 +217,7 @@
     .korb-liste strong { display: block; }
     .korb-liste small { color: var(--grau); font-size: .9rem; }
     .korb-weg { border: 0; background: none; text-decoration: underline; font-size: .9rem; padding: .25rem 0; }
-    .korb-leer { padding: 2rem 1.5rem; color: var(--grau); }
+    .korb-liste .korb-leer { display: block; padding: 2rem 0; border: 0; color: var(--grau); }
     .korb footer { padding: 1.25rem 1.5rem 1.5rem; border-top: 1px solid var(--linie); }
     .korb-summe { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; }
     .korb footer .knopf { width: 100%; }
@@ -278,13 +272,11 @@
 </head>
 <body>
 
-  <p class="hinweis" data-i18n="hinweis">Gratis Versand ab CHF 80 in der ganzen Schweiz</p>
-
   <header class="kopf">
     <a class="logo" href="#">Miau Studio</a>
     <nav aria-label="Hauptnavigation" data-i18n-aria="nav">
       <a href="#shirts" data-i18n="nav.shirts">Shirts</a>
-      <a href="#werkstatt" data-i18n="nav.werkstatt">Werkstatt</a>
+      <a href="#werkstatt" data-i18n="nav.werkstatt">Herstellung</a>
       <a href="#post" data-i18n="nav.post">Newsletter</a>
     </nav>
     <div class="sprache" role="group" aria-label="Sprache" data-i18n-aria="sprache">
@@ -298,7 +290,7 @@
     <section class="hero">
       <div class="hero-text">
         <h1 data-i18n="hero.h1">Shirts für Menschen, die sowieso voller Katzenhaare sind.</h1>
-        <p data-i18n="hero.p">Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.</p>
+        <p data-i18n="hero.p">Acht Motive auf Bio-Baumwolle. Gedruckt wird jedes Shirt erst, wenn du es bestellst.</p>
         <a class="knopf" href="#shirts" data-i18n="hero.cta">Shirts ansehen</a>
       </div>
 
@@ -342,14 +334,14 @@
     <section class="abschnitt werkstatt" id="werkstatt">
       <div class="werkstatt-raster">
         <div>
-          <h2 data-i18n="werk.h2">Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.</h2>
-          <p data-i18n="werk.p">Miau Studio ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.</p>
+          <h2 data-i18n="werk.h2">Gedruckt wird erst, wenn du bestellst.</h2>
+          <p data-i18n="werk.p">Wir halten kein Lager. Jedes Shirt wird einzeln für dich bedruckt und direkt aus der Druckerei verschickt. Das dauert ein paar Tage länger, dafür bleibt nichts übrig.</p>
         </div>
         <dl class="fakten">
-          <div><dt data-i18n="f0.t">Stoff</dt><dd data-i18n="f0.d">100 % Bio-Baumwolle, 180 g/m², vorgewaschen</dd></div>
-          <div><dt data-i18n="f1.t">Druck</dt><dd data-i18n="f1.d">Siebdruck von Hand mit wasserbasierten Farben</dd></div>
-          <div><dt data-i18n="f2.t">Versand</dt><dd data-i18n="f2.d">In 3 bis 5 Werktagen bei dir, im Kartonumschlag</dd></div>
-          <div><dt data-i18n="f3.t">Rückgabe</dt><dd data-i18n="f3.d">30 Tage, auch wenn schon Katzenhaare dran sind</dd></div>
+          <div><dt data-i18n="f0.t">Stoff</dt><dd data-i18n="f0.d">100 % Bio-Baumwolle, 180 g/m²</dd></div>
+          <div><dt data-i18n="f1.t">Druck</dt><dd data-i18n="f1.d">Digitaldruck, einzeln pro Bestellung</dd></div>
+          <div><dt data-i18n="f2.t">Versand</dt><dd data-i18n="f2.d">Direkt aus der Druckerei, in 5 bis 8 Werktagen</dd></div>
+          <div><dt data-i18n="f3.t">Rückgabe</dt><dd data-i18n="f3.d">30 Tage ab Lieferung</dd></div>
         </dl>
       </div>
     </section>
@@ -357,7 +349,7 @@
     <section class="abschnitt post" id="post">
       <div class="post-innen">
         <h2 data-i18n="post.h2">Neue Motive zuerst sehen</h2>
-        <p data-i18n="post.p">Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.</p>
+        <p data-i18n="post.p">Wir schreiben nur, wenn ein neues Shirt fertig ist.</p>
         <form id="post-form">
           <label class="nur-screenreader" for="mail" data-i18n="post.label">E-Mail-Adresse</label>
           <input id="mail" type="email" required placeholder="deine@adresse.ch" autocomplete="email">
@@ -413,15 +405,14 @@
     const TEXTE = {
       de: {
         titel: 'Miau Studio – T-Shirts mit Katzenmotiven',
-        hinweis: 'Gratis Versand ab CHF 80 in der ganzen Schweiz',
         nav: 'Hauptnavigation', sprache: 'Sprache', fellfarbe: 'Fellfarbe',
-        'nav.shirts': 'Shirts', 'nav.werkstatt': 'Werkstatt', 'nav.post': 'Newsletter',
+        'nav.shirts': 'Shirts', 'nav.werkstatt': 'Herstellung', 'nav.post': 'Newsletter',
         korb: 'Warenkorb', 'korb.zu': 'Schliessen', 'korb.summe': 'Summe', 'korb.kasse': 'Zur Kasse',
         'korb.leer': 'Dein Warenkorb ist leer. Such dir oben ein Shirt aus.',
         'korb.hinweis': 'Die Kasse ist in dieser Vorschau noch nicht angeschlossen.',
         'korb.weg': 'Entfernen', 'korb.rein': 'In den Warenkorb',
         'hero.h1': 'Shirts für Menschen, die sowieso voller Katzenhaare sind.',
-        'hero.p': 'Acht Motive, von Hand gedruckt auf Bio-Baumwolle. Such dir die Farbe aus, auf der man das Fell deiner Katze am wenigsten sieht.',
+        'hero.p': 'Acht Motive auf Bio-Baumwolle. Gedruckt wird jedes Shirt erst, wenn du es bestellst.',
         'hero.cta': 'Shirts ansehen',
         'filter.h2': 'Welche Fellfarbe hat deine Katze?',
         'filter.p': 'Wir zeigen dir die Shirts, auf denen man ihre Haare kaum sieht.',
@@ -432,16 +423,16 @@
         treffer: (n, haar) => `${n} Shirts, auf denen man ${haar} Haare kaum sieht.`,
         groesse: 'Grösse', groesseFuer: name => `Grösse für ${name}`, shirt: name => `T-Shirt ${name}`,
         gemeldet: (name, g) => `Im Warenkorb: ${name}, Grösse ${g}`,
-        'werk.h2': 'Zwei Menschen, eine Siebdruckpresse, drei Katzen im Weg.',
-        'werk.p': 'Miau Studio ist eine kleine Werkstatt in Zürich. Jedes Motiv zeichnen wir selbst, meistens nach einer Katze, die gerade auf dem Zeichentisch liegt. Gedruckt wird erst, wenn du bestellst.',
-        'f0.t': 'Stoff', 'f0.d': '100 % Bio-Baumwolle, 180 g/m², vorgewaschen',
-        'f1.t': 'Druck', 'f1.d': 'Siebdruck von Hand mit wasserbasierten Farben',
-        'f2.t': 'Versand', 'f2.d': 'In 3 bis 5 Werktagen bei dir, im Kartonumschlag',
-        'f3.t': 'Rückgabe', 'f3.d': '30 Tage, auch wenn schon Katzenhaare dran sind',
+        'werk.h2': 'Gedruckt wird erst, wenn du bestellst.',
+        'werk.p': 'Wir halten kein Lager. Jedes Shirt wird einzeln für dich bedruckt und direkt aus der Druckerei verschickt. Das dauert ein paar Tage länger, dafür bleibt nichts übrig.',
+        'f0.t': 'Stoff', 'f0.d': '100 % Bio-Baumwolle, 180 g/m²',
+        'f1.t': 'Druck', 'f1.d': 'Digitaldruck, einzeln pro Bestellung',
+        'f2.t': 'Versand', 'f2.d': 'Direkt aus der Druckerei, in 5 bis 8 Werktagen',
+        'f3.t': 'Rückgabe', 'f3.d': '30 Tage ab Lieferung',
         'post.h2': 'Neue Motive zuerst sehen',
-        'post.p': 'Wir schreiben nur, wenn ein neues Shirt fertig ist. Das passiert etwa einmal im Monat.',
+        'post.p': 'Wir schreiben nur, wenn ein neues Shirt fertig ist.',
         'post.label': 'E-Mail-Adresse', 'post.platzhalter': 'deine@adresse.ch', 'post.knopf': 'Newsletter abonnieren',
-        'post.meldung': 'Newsletter abonniert. Die nächste Mail kommt mit dem nächsten Motiv.',
+        'post.meldung': 'Die Anmeldung ist in dieser Vorschau noch nicht angeschlossen.',
         'info.groessen': 'Grössentabelle', 'info.kontakt': 'Kontakt', 'info.impressum': 'Impressum',
         'info.folgt': 'Diese Angaben fehlen in der Vorschau noch und kommen vor dem Start des Shops dazu.',
         'mass.groesse': 'Grösse', 'mass.breite': 'Brustbreite', 'mass.laenge': 'Länge',
@@ -450,15 +441,14 @@
       },
       en: {
         titel: 'Miau Studio – Cat T-shirts',
-        hinweis: 'Free shipping in Switzerland on orders over CHF 80',
         nav: 'Main navigation', sprache: 'Language', fellfarbe: 'Fur colour',
-        'nav.shirts': 'Shirts', 'nav.werkstatt': 'Workshop', 'nav.post': 'Newsletter',
+        'nav.shirts': 'Shirts', 'nav.werkstatt': 'How it’s made', 'nav.post': 'Newsletter',
         korb: 'Cart', 'korb.zu': 'Close', 'korb.summe': 'Total', 'korb.kasse': 'Check out',
         'korb.leer': 'Your cart is empty. Pick a shirt above.',
         'korb.hinweis': 'Checkout is not connected in this preview yet.',
         'korb.weg': 'Remove', 'korb.rein': 'Add to cart',
         'hero.h1': 'Shirts for people who are covered in cat hair anyway.',
-        'hero.p': 'Eight designs, printed by hand on organic cotton. Pick the colour that hides your cat’s fur best.',
+        'hero.p': 'Eight designs on organic cotton. Each shirt is printed only once you order it.',
         'hero.cta': 'Browse shirts',
         'filter.h2': 'What colour is your cat?',
         'filter.p': 'We’ll show you the shirts that hide their hair best.',
@@ -469,16 +459,16 @@
         treffer: (n, haar) => `${n} shirts that hide ${haar} hair.`,
         groesse: 'Size', groesseFuer: name => `Size for ${name}`, shirt: name => `${name} T-shirt`,
         gemeldet: (name, g) => `Added to cart: ${name}, size ${g}`,
-        'werk.h2': 'Two people, one screen-printing press, three cats in the way.',
-        'werk.p': 'Miau Studio is a small workshop in Zurich. We draw every design ourselves, usually from whichever cat is lying on the drawing table. We only print once you order.',
-        'f0.t': 'Fabric', 'f0.d': '100% organic cotton, 180 g/m², pre-washed',
-        'f1.t': 'Print', 'f1.d': 'Screen-printed by hand with water-based inks',
-        'f2.t': 'Shipping', 'f2.d': 'With you in 3 to 5 working days, in a cardboard mailer',
-        'f3.t': 'Returns', 'f3.d': '30 days, even if there’s cat hair on it already',
+        'werk.h2': 'Nothing is printed until you order.',
+        'werk.p': 'We keep no stock. Each shirt is printed for you individually and shipped straight from the printer. That takes a few days longer, and nothing is left over.',
+        'f0.t': 'Fabric', 'f0.d': '100% organic cotton, 180 g/m²',
+        'f1.t': 'Print', 'f1.d': 'Digital print, one shirt per order',
+        'f2.t': 'Shipping', 'f2.d': 'Straight from the printer, in 5 to 8 working days',
+        'f3.t': 'Returns', 'f3.d': '30 days from delivery',
         'post.h2': 'See new designs first',
-        'post.p': 'We only write when a new shirt is ready. That happens about once a month.',
+        'post.p': 'We only write when a new shirt is ready.',
         'post.label': 'Email address', 'post.platzhalter': 'you@example.com', 'post.knopf': 'Subscribe to newsletter',
-        'post.meldung': 'Subscribed to the newsletter. The next email comes with the next design.',
+        'post.meldung': 'Sign-up is not connected in this preview yet.',
         'info.groessen': 'Size guide', 'info.kontakt': 'Contact', 'info.impressum': 'Legal notice',
         'info.folgt': 'These details are still missing in this preview and will be added before the shop opens.',
         'mass.groesse': 'Size', 'mass.breite': 'Chest width', 'mass.laenge': 'Length',
@@ -585,7 +575,7 @@
             <div><strong>${p.shirt.name[sprache]}</strong><small>${t('groesse')} ${p.groesse}</small><br>
             <button class="korb-weg" type="button" data-i="${i}">${t('korb.weg')}</button></div>
             <span>${chf(p.shirt.preis)}</span></li>`).join('')
-        : `<li class="korb-leer" style="display:block;border:0">${t('korb.leer')}</li>`;
+        : `<li class="korb-leer">${t('korb.leer')}</li>`;
     }
 
     // Sprache anwenden: feste Texte, dann alles Gezeichnete
@@ -675,7 +665,6 @@
     // Newsletter
     document.getElementById('post-form').addEventListener('submit', e => {
       e.preventDefault();
-      e.target.reset();
       postAbonniert = true;
       document.getElementById('post-meldung').textContent = t('post.meldung');
     });
